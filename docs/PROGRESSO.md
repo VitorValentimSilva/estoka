@@ -49,7 +49,7 @@ Legenda: ✅ feito · 🚧 em andamento · ⏳ pendente
 - ✅ Dockerfile multi-stage (sdk → aspnet, usuário não-root), `.dockerignore`, `docker-compose.yml`, `render.yaml`
 - ✅ Imagem testada: `docker build` + container contra o Postgres local (PORT, URI de conexão, forwarded headers, WebSockets, PDF/Excel, E2E)
 - ✅ Prints em `docs/screenshots` (1440px e 390px, claro e escuro) revisados e ajustados
-- ✅ README (PT + seção em inglês), CLAUDE.md
+- ✅ README (EN + PT), CLAUDE.md
 
 ## Verificação final
 - ✅ `dotnet build` sem warnings · `dotnet test` 88 testes (45 unitários + 43 integração) passando
@@ -81,10 +81,10 @@ Legenda: ✅ feito · 🚧 em andamento · ⏳ pendente
 - ✅ Dependabot ignora majors de Microsoft/EF/Npgsql (projeto fica no .NET 10 LTS)
 - ✅ MudBlazor 9.13, QuestPDF 2026.9.2, Scalar 3.0, Playwright 1.65; versões transitivas fixadas pelo CPM (EF Core 10.0.15 em todos os projetos); imagens Docker presas ao .NET 10
 
-## Publicação da demo 🚧
+## Publicação da demo ✅
 - ✅ `/health/live` (sem banco) para o health check do Render e para o ping que mantém a demo acordada — o Neon suspende quando não há uso
 - ✅ Render na região Virginia + Neon em AWS us-east-1 (mesma região)
-- ⏳ Criar Neon + Blueprint no Render, ping no cron-job.org e preencher os links de demo no README
+- ✅ Neon + Blueprint no Render criados, ping no cron-job.org a cada 10 min, links de demo no README
 
 ## Falta / próximos passos (v2)
 - NF-e em homologação (Focus NFe) + provedor simulado na demo

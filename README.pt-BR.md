@@ -15,6 +15,10 @@ O **Estoka** é um painel administrativo de **estoque e vendas** para pequenas e
 
 A demonstração vem configurada para a empresa fictícia **Distribuidora Bom Preço (Campinas – SP)**, com ~120 produtos, 60 clientes (CPF/CNPJ válidos gerados) e ~260 pedidos dos últimos 90 dias. Os dados são recriados todos os dias às 4h (horário de Brasília).
 
+- **Arquitetura:** Clean Architecture enxuta (Domain / Application / Infrastructure / Web), regras de negócio no domínio e autorização aplicada nos serviços (não só na UI).
+- **Destaques:** estoque nunca negativo; confirmar um pedido gera as movimentações numa única transação; **concorrência otimista** com `xmin` do PostgreSQL; **auditoria** automática (JSON antes/depois) por interceptor do EF Core; exclusão lógica com filtros globais de consulta; acesso por papéis (Admin / Gerente / Vendedor — vendedor nunca vê custo nem margem).
+- **Operação:** Dockerfile multi-stage sem root, docker-compose e blueprint do Render.
+
 > Projeto fictício desenvolvido para portfólio por **Vitor Valentim Silva**.
 
 ## Prints

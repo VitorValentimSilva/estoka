@@ -83,10 +83,10 @@ Legend: ✅ done · 🚧 in progress · ⏳ pending
 - ✅ Dependabot ignores Microsoft/EF/Npgsql majors (the project stays on .NET 10 LTS)
 - ✅ MudBlazor 9.13, QuestPDF 2026.9.2, Scalar 3.0, Playwright 1.65; transitive versions pinned by CPM (EF Core 10.0.15 in every project); Docker images pinned to .NET 10
 
-## Demo publishing 🚧
+## Demo publishing ✅
 - ✅ `/health/live` (no database) for Render's health check and for the ping that keeps the demo awake — Neon suspends when there is no use
 - ✅ Render in the Virginia region + Neon in AWS us-east-1 (same region)
-- ⏳ Create Neon + Blueprint on Render, ping on cron-job.org and fill in the demo links in the README
+- ✅ Neon + Render Blueprint created, ping on cron-job.org every 10 min, demo links in the README
 
 ## Missing / next steps (v2)
 - NF-e in the test environment (Focus NFe) + a simulated provider in the demo
