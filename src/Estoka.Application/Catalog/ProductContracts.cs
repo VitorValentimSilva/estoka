@@ -6,8 +6,8 @@ using FluentValidation;
 namespace Estoka.Application.Catalog;
 
 /// <summary>
-/// Produto para listagem. <see cref="CostPrice"/> e <see cref="MarginPercent"/> vêm nulos
-/// quando o usuário não tem a permissão <c>ViewCost</c> (ex.: Vendedor).
+/// Product for listings. <see cref="CostPrice"/> and <see cref="MarginPercent"/> are null
+/// when the user lacks the <c>ViewCost</c> permission (e.g. Vendedor).
 /// </summary>
 public sealed record ProductListItem(
     Guid Id, string Sku, string Name, string CategoryName, string? SupplierName,
@@ -31,7 +31,7 @@ public sealed record ProductQuery : PageRequest
     public bool? Active { get; init; }
 }
 
-/// <summary>Resultado enxuto para autocomplete na tela de pedido.</summary>
+/// <summary>Lean result for the autocomplete on the order screen.</summary>
 public sealed record ProductPick(Guid Id, string Sku, string Name, decimal SalePrice, decimal CurrentStock, UnitOfMeasure Unit, bool IsActive = true)
 {
     public override string ToString() => $"{Sku} — {Name}";
@@ -51,10 +51,10 @@ public sealed class ProductInput
     public bool IsActive { get; set; } = true;
     public string? ImageUrl { get; set; }
 
-    /// <summary>Código de barras GTIN (opcional). Aceita leitor USB, câmera ou digitação.</summary>
+    /// <summary>GTIN barcode (optional). Accepts a USB scanner, the camera or typing.</summary>
     public string? Barcode { get; set; }
 
-    /// <summary>Estoque inicial (somente na criação) — gera uma movimentação de ENTRADA.</summary>
+    /// <summary>Initial stock (on creation only) — creates an ENTRADA (stock-in) movement.</summary>
     public decimal InitialStock { get; set; }
 
     public static ProductInput From(ProductDetails p) => new()

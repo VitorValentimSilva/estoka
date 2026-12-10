@@ -6,7 +6,7 @@ using Microsoft.Extensions.Options;
 
 namespace Estoka.Infrastructure.Identity;
 
-/// <summary>Bloqueia o login de usuários desativados.</summary>
+/// <summary>Blocks the login of deactivated users.</summary>
 public sealed class AppSignInManager(
     UserManager<AppUser> userManager,
     IHttpContextAccessor contextAccessor,
@@ -21,7 +21,7 @@ public sealed class AppSignInManager(
         => user.IsActive && await base.CanSignInAsync(user);
 }
 
-/// <summary>Inclui o nome completo do usuário como claim (exibido no layout e gravado na auditoria).</summary>
+/// <summary>Adds the user's full name as a claim (shown in the layout and stored in the audit log).</summary>
 public sealed class AppClaimsPrincipalFactory(
     UserManager<AppUser> userManager, RoleManager<IdentityRole> roleManager, IOptions<IdentityOptions> options)
     : UserClaimsPrincipalFactory<AppUser, IdentityRole>(userManager, roleManager, options)

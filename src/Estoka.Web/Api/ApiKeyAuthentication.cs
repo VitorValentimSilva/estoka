@@ -14,11 +14,11 @@ public sealed class ApiKeyAuthOptions : AuthenticationSchemeOptions
     public const string Scheme = "ApiKey";
     public const string HeaderName = "X-Api-Key";
 
-    /// <summary>Chave aceita (configuração <c>Api:Key</c>). Vazia desabilita a API.</summary>
+    /// <summary>Accepted key (<c>Api:Key</c> setting). Empty disables the API.</summary>
     public string? Key { get; set; }
 }
 
-/// <summary>Autenticação simples por chave no cabeçalho <c>X-Api-Key</c> — suficiente para a demonstração/integrações internas.</summary>
+/// <summary>Simple authentication by key in the <c>X-Api-Key</c> header — enough for the demo/internal integrations.</summary>
 public sealed class ApiKeyAuthenticationHandler(IOptionsMonitor<ApiKeyAuthOptions> options, ILoggerFactory logger, UrlEncoder encoder)
     : AuthenticationHandler<ApiKeyAuthOptions>(options, logger, encoder)
 {

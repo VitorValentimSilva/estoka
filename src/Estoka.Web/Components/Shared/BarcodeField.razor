@@ -1,4 +1,4 @@
-@* Campo de leitura: leitor USB (funciona como teclado e envia Enter), câmera ou digitação. *@
+@* * Scan field: USB scanner (works as a keyboard and sends Enter), camera or typing. *@
 @inject IDialogService Dialogs
 
 <MudTextField T="string" @ref="_field" @bind-Value="_value" Label="@Label" Placeholder="@Placeholder" Variant="Variant.Outlined"
@@ -35,6 +35,6 @@
         _value = null;
         await _field.ClearAsync();
         if (!string.IsNullOrEmpty(trimmed)) await OnScanned.InvokeAsync(trimmed);
-        await _field.FocusAsync(); // pronto para o próximo bip
+        await _field.FocusAsync(); // * ready for the next beep
     }
 }

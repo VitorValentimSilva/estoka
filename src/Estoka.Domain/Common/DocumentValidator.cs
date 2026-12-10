@@ -1,6 +1,6 @@
 namespace Estoka.Domain.Common;
 
-/// <summary>Validação e formatação de CPF/CNPJ (dígitos verificadores módulo 11).</summary>
+/// <summary>CPF/CNPJ validation and formatting (modulo 11 check digits).</summary>
 public static class DocumentValidator
 {
     public static string OnlyDigits(string? value)
@@ -20,7 +20,7 @@ public static class DocumentValidator
         return d[12] - '0' == CnpjDigit(d, 12) && d[13] - '0' == CnpjDigit(d, 13);
     }
 
-    /// <summary>Calcula o dígito verificador do CPF considerando as <paramref name="length"/> primeiras posições.</summary>
+    /// <summary>Computes the CPF check digit over the first <paramref name="length"/> positions.</summary>
     public static int CpfDigit(string digits, int length)
     {
         var sum = 0;
@@ -30,7 +30,7 @@ public static class DocumentValidator
         return rest < 2 ? 0 : 11 - rest;
     }
 
-    /// <summary>Calcula o dígito verificador do CNPJ considerando as <paramref name="length"/> primeiras posições.</summary>
+    /// <summary>Computes the CNPJ check digit over the first <paramref name="length"/> positions.</summary>
     public static int CnpjDigit(string digits, int length)
     {
         int[] weights = length == 12

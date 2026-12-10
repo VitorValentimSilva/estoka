@@ -4,7 +4,7 @@ using FluentValidation;
 
 namespace Estoka.Application.Users;
 
-/// <param name="IsProtected">Conta de demonstração: não pode ter papel/situação alterados enquanto a demo estiver ligada.</param>
+/// <param name="IsProtected">Demo account: its role/status cannot be changed while the demo is on.</param>
 public sealed record UserDto(string Id, string FullName, string Email, string Role, bool IsActive, DateTimeOffset CreatedAt, bool IsProtected = false);
 
 public sealed class CreateUserInput
@@ -30,7 +30,7 @@ public sealed class CreateUserInputValidator : AbstractValidator<CreateUserInput
     }
 }
 
-/// <summary>Gestão de usuários (somente Admin). Implementado na Infrastructure sobre o ASP.NET Core Identity.</summary>
+/// <summary>User management (Admin only). Implemented in Infrastructure on top of ASP.NET Core Identity.</summary>
 public interface IUserAdminService
 {
     Task<IReadOnlyList<UserDto>> ListAsync(CancellationToken ct = default);

@@ -33,7 +33,7 @@ public sealed record DashboardData(
     IReadOnlyList<RecentOrder> RecentOrders,
     DateOnly Today);
 
-/// <summary>Indicadores do painel. Vendas = pedidos confirmados, faturados ou entregues (rascunhos e cancelados não contam).</summary>
+/// <summary>Dashboard KPIs. Sales = confirmed, invoiced or delivered orders (drafts and cancelled ones do not count).</summary>
 public sealed class DashboardService(IAppDbContextFactory dbFactory, ICurrentUser user, TimeProvider clock)
 {
     public static readonly SalesOrderStatus[] SoldStatuses =
@@ -47,7 +47,7 @@ public sealed class DashboardService(IAppDbContextFactory dbFactory, ICurrentUse
         var today = BrazilTime.Today(clock);
         var monthStart = new DateOnly(today.Year, today.Month, 1);
         var previousMonthStart = monthStart.AddMonths(-1);
-        // Comparação justa: mesmo número de dias do mês anterior (ex.: 1–4/out vs. 1–4/nov).
+        // ? Fair comparison: the same number of days of the previous month (e.g. Oct 1–4 vs. Nov 1–4).
         var previousMonthEnd = previousMonthStart.AddDays(Math.Min(today.Day, DateTime.DaysInMonth(previousMonthStart.Year, previousMonthStart.Month)));
         var start30 = today.AddDays(-29);
 

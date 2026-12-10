@@ -1,13 +1,13 @@
 namespace Estoka.Domain.Common;
 
 /// <summary>
-/// Códigos de barras GTIN (EAN-8, UPC-A, EAN-13, GTIN-14) com dígito verificador módulo 10 (GS1).
+/// GTIN barcodes (EAN-8, UPC-A, EAN-13, GTIN-14) with a modulo 10 (GS1) check digit.
 /// </summary>
 public static class Gtin
 {
     public static readonly int[] ValidLengths = [8, 12, 13, 14];
 
-    /// <summary>Remove espaços/traços; retorna null se vazio.</summary>
+    /// <summary>Removes spaces/dashes; returns null if empty.</summary>
     public static string? Normalize(string? value)
     {
         var digits = DocumentValidator.OnlyDigits(value);
@@ -21,13 +21,13 @@ public static class Gtin
         return ValidLengths.Contains(digits.Length) && digits[^1] - '0' == CheckDigit(digits[..^1]);
     }
 
-    /// <summary>Dígito verificador GS1 para o "corpo" do código (sem o dígito final).</summary>
+    /// <summary>GS1 check digit for the code "body" (without the last digit).</summary>
     public static int CheckDigit(string body)
     {
         var sum = 0;
         for (var i = 0; i < body.Length; i++)
         {
-            // Da direita para a esquerda: pesos 3, 1, 3, 1...
+            // * Right to left: weights 3, 1, 3, 1...
             var weight = (body.Length - i) % 2 == 1 ? 3 : 1;
             sum += (body[i] - '0') * weight;
         }

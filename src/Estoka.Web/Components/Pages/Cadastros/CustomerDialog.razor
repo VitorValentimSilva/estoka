@@ -22,7 +22,7 @@
                                   Variant="Variant.Outlined" Required Immediate />
                 </MudItem>
                 <MudItem xs="12" sm="5">
-                    @* Recria o campo ao trocar PF/PJ para aplicar a máscara correta *@
+                    @* ? Recreates the field when switching PF/PJ to apply the right mask *@
                     @if (_input.Type == PersonType.PF)
                     {
                         <MudTextField @bind-Value="_input.Document" For="() => _input.Document" Label="CPF" Variant="Variant.Outlined" Required

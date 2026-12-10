@@ -8,7 +8,7 @@ internal static class AccountEndpoints
 {
     public static void MapAccountEndpoints(this IEndpointRouteBuilder app)
     {
-        // Logout via POST (com antiforgery) para não ser disparado por links/imagens de terceiros.
+        // ! Logout via POST (with antiforgery) so third-party links/images cannot trigger it.
         app.MapPost("/conta/sair", async ([FromServices] SignInManager<AppUser> signInManager, [FromForm] string? returnUrl) =>
         {
             await signInManager.SignOutAsync();

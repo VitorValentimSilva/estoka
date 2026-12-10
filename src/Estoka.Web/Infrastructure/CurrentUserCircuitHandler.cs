@@ -5,8 +5,8 @@ using Microsoft.AspNetCore.Components.Server.Circuits;
 namespace Estoka.Web.Infrastructure;
 
 /// <summary>
-/// No Blazor Server não há HttpContext durante o circuito: este handler mantém o <see cref="CurrentUser"/>
-/// do escopo do circuito sincronizado com o <see cref="AuthenticationStateProvider"/>.
+/// Blazor Server has no HttpContext during the circuit: this handler keeps the circuit scope's
+/// <see cref="CurrentUser"/> in sync with the <see cref="AuthenticationStateProvider"/>.
 /// </summary>
 internal sealed class CurrentUserCircuitHandler(AuthenticationStateProvider authenticationStateProvider, CurrentUser currentUser)
     : CircuitHandler, IDisposable

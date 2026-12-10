@@ -11,8 +11,8 @@ using Microsoft.AspNetCore.Http.HttpResults;
 namespace Estoka.Web.Api;
 
 /// <summary>
-/// API REST v1. Os endpoints apenas traduzem HTTP ⇄ casos de uso: validação, autorização e regras
-/// ficam nos serviços da Application (os mesmos usados pelas telas).
+/// REST API v1. The endpoints only translate HTTP ⇄ use cases: validation, authorization and rules
+/// live in the Application services (the same ones the screens use).
 /// </summary>
 public static class ApiEndpoints
 {

@@ -3,8 +3,8 @@ using Npgsql;
 namespace Estoka.Infrastructure.Persistence;
 
 /// <summary>
-/// Aceita a connection string no formato .NET (<c>Host=...;Database=...</c>) ou URI
-/// (<c>postgresql://user:pass@host:5432/db?sslmode=require</c>, formato do Neon/Render/Heroku).
+/// Accepts the connection string in the .NET format (<c>Host=...;Database=...</c>) or as a URI
+/// (<c>postgresql://user:pass@host:5432/db?sslmode=require</c>, the Neon/Render/Heroku format).
 /// </summary>
 public static class ConnectionStringHelper
 {
@@ -19,7 +19,7 @@ public static class ConnectionStringHelper
         if (requireSsl && builder.SslMode is SslMode.Disable or SslMode.Allow or SslMode.Prefer)
             builder.SslMode = SslMode.Require;
 
-        // Não usamos Kerberos/GSSAPI; desabilitar evita a busca pela libgssapi (ausente na imagem aspnet).
+        // ? We do not use Kerberos/GSSAPI; disabling it avoids looking for libgssapi (missing in the aspnet image).
         if (!raw.Contains("gss", StringComparison.OrdinalIgnoreCase))
             builder.GssEncryptionMode = GssEncryptionMode.Disable;
 

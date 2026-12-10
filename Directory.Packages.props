@@ -1,7 +1,7 @@
 <Project>
   <PropertyGroup>
     <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
-    <!-- Dependências indiretas (ex.: EF Core trazido pelo Npgsql) usam as versões fixadas aqui -->
+    <!-- ! Transitive dependencies (e.g. EF Core pulled in by Npgsql) use the versions pinned here -->
     <CentralPackageTransitivePinningEnabled>true</CentralPackageTransitivePinningEnabled>
   </PropertyGroup>
   <ItemGroup Label="Data">

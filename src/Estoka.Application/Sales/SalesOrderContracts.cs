@@ -53,7 +53,7 @@ public sealed class SalesOrderItemInput
 {
     public Guid ProductId { get; set; }
     public decimal Quantity { get; set; } = 1;
-    /// <summary>Preço unitário. Se nulo (ou se o usuário não pode alterar preço), usa o preço de venda atual.</summary>
+    /// <summary>Unit price. If null (or if the user cannot change prices), the current sale price is used.</summary>
     public decimal? UnitPrice { get; set; }
     public decimal Discount { get; set; }
 }

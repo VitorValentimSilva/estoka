@@ -14,10 +14,10 @@ using Microsoft.Extensions.Logging;
 namespace Estoka.Infrastructure.Seed;
 
 /// <summary>
-/// Gera dados fictícios e realistas da "Distribuidora Bom Preço" com datas relativas a hoje.
-/// Determinístico (semente fixa) e idempotente: só roda com o banco vazio, ou via <see cref="ResetAsync"/>.
-/// Pedidos e movimentações são produzidos pelas próprias regras de domínio, então o estoque final
-/// é exatamente a soma das movimentações.
+/// Generates realistic fictional data for "Distribuidora Bom Preço" with dates relative to today.
+/// Deterministic (fixed seed) and idempotent: only runs on an empty database, or through <see cref="ResetAsync"/>.
+/// Orders and movements are produced by the domain rules themselves, so the final stock
+/// is exactly the sum of the movements.
 /// </summary>
 public sealed class DemoDataSeeder(IDbContextFactory<AppDbContext> factory, TimeProvider clock, ILogger<DemoDataSeeder> logger)
 {
@@ -37,8 +37,8 @@ public sealed class DemoDataSeeder(IDbContextFactory<AppDbContext> factory, Time
     }
 
     /// <summary>
-    /// Bases criadas antes do código de barras: preenche o EAN dos produtos de demonstração (SKU "MER-002" etc.)
-    /// que ainda não têm, sem esperar o reset diário. Idempotente.
+    /// Databases created before barcodes existed: fills in the EAN of the demo products (SKU "MER-002" etc.)
+    /// that still lack one, without waiting for the daily reset. Idempotent.
     /// </summary>
     public async Task<int> BackfillDemoBarcodesAsync(CancellationToken ct = default)
     {
@@ -61,7 +61,7 @@ public sealed class DemoDataSeeder(IDbContextFactory<AppDbContext> factory, Time
         return updated;
     }
 
-    /// <summary>Apaga todos os dados de negócio e gera novamente, numa única transação (usuários são mantidos).</summary>
+    /// <summary>Deletes all business data and generates it again in a single transaction (users are kept).</summary>
     public async Task ResetAsync(CancellationToken ct = default)
     {
         await using var db = await factory.CreateDbContextAsync(ct);
@@ -92,7 +92,7 @@ public sealed class DemoDataSeeder(IDbContextFactory<AppDbContext> factory, Time
 
         var setupDay = today.AddDays(-95);
 
-        // Fornecedores
+        // * Suppliers
         var suppliers = DemoCatalog.Suppliers.Select(s =>
         {
             var supplier = new Supplier(s.CompanyName, s.TradeName, GenerateCnpj(rnd), Slug(s.TradeName) + "@fornecedor.example",
@@ -102,7 +102,7 @@ public sealed class DemoDataSeeder(IDbContextFactory<AppDbContext> factory, Time
         }).ToList();
         db.Suppliers.AddRange(suppliers);
 
-        // Categorias e produtos
+        // * Categories and products
         var products = new List<Product>();
         var categoryIndex = 0;
         foreach (var c in DemoCatalog.Categories)
@@ -125,15 +125,15 @@ public sealed class DemoDataSeeder(IDbContextFactory<AppDbContext> factory, Time
         }
         db.Products.AddRange(products);
 
-        // Popularidade (distribuição de Pareto → curva ABC realista)
+        // * Popularity (Pareto distribution → realistic ABC curve)
         var shuffled = products.OrderBy(_ => rnd.Next()).ToList();
         var weights = shuffled.ToDictionary(p => p.Id, p => 1.0 / Math.Pow(shuffled.IndexOf(p) + 1, 0.85));
-        // Alguns produtos sem reposição recente, para gerar alertas de estoque baixo
+        // * Some products without recent restocking, to trigger low-stock alerts
         var neglected = shuffled.Skip(3).Where((_, i) => i % 11 == 0).Take(9).Select(p => p.Id).ToHashSet();
         shuffled[^1].Deactivate();
         shuffled[^2].Deactivate();
 
-        // Clientes
+        // * Customers
         var customers = new List<Customer>();
         for (var i = 0; i < 35; i++)
         {
@@ -150,7 +150,7 @@ public sealed class DemoDataSeeder(IDbContextFactory<AppDbContext> factory, Time
         db.Customers.AddRange(customers);
         var customerWeights = customers.ToDictionary(c => c.Id, c => c.Type == PersonType.PJ ? 3.0 : 1.0);
 
-        // Estoque inicial
+        // * Initial stock
         foreach (var p in products)
         {
             var qty = Math.Round(p.MinimumStock * (decimal)(3 + rnd.NextDouble() * 3));
@@ -163,7 +163,7 @@ public sealed class DemoDataSeeder(IDbContextFactory<AppDbContext> factory, Time
         var orderCount = 0;
         for (var day = today.AddDays(-90); day <= today; day = day.AddDays(1))
         {
-            // Reposição semanal (segunda-feira)
+            // * Weekly restocking (Monday)
             if (day.DayOfWeek == DayOfWeek.Monday)
             {
                 foreach (var p in products.Where(p => p.IsActive && p.CurrentStock < p.MinimumStock * 2))
@@ -253,7 +253,7 @@ public sealed class DemoDataSeeder(IDbContextFactory<AppDbContext> factory, Time
             await db.SaveChangesAsync(ct);
         }
 
-        // Inventário recente: perdas/avarias deixam alguns produtos abaixo do mínimo (alertas no dashboard)
+        // * Recent stocktake: losses/damage leave some products below the minimum (dashboard alerts)
         foreach (var p in products.Where(p => neglected.Contains(p.Id) && p.IsActive))
         {
             if (p.CurrentStock < p.MinimumStock) continue;
@@ -265,7 +265,7 @@ public sealed class DemoDataSeeder(IDbContextFactory<AppDbContext> factory, Time
         AddSampleAuditTrail(db, products, customers, rnd, At, today);
         await db.SaveChangesAsync(ct);
 
-        // As movimentações referenciam o pedido; o número só existe após o INSERT (sequence), então ajustamos o texto.
+        // ? Movements reference the order; the number only exists after the INSERT (sequence), so we fix the text.
         await db.Database.ExecuteSqlRawAsync(
             """
             UPDATE stock_movements m
@@ -282,7 +282,7 @@ public sealed class DemoDataSeeder(IDbContextFactory<AppDbContext> factory, Time
 
     private const string CodePlaceholder = "#PEDIDO#";
 
-    /// <summary>Data/hora (UTC) da última geração dos dados de demonstração, ou null se nunca registrada.</summary>
+    /// <summary>Date/time (UTC) of the last demo data generation, or null if never recorded.</summary>
     public async Task<DateTimeOffset?> GetLastResetAsync(CancellationToken ct = default)
     {
         await using var db = await factory.CreateDbContextAsync(ct);
@@ -355,8 +355,8 @@ public sealed class DemoDataSeeder(IDbContextFactory<AppDbContext> factory, Time
     }
 
     /// <summary>
-    /// EAN-13 fictício e determinístico: prefixo GS1 "20" (faixa reservada para uso interno/loja, sem colisão
-    /// com produtos reais) + "4512" + categoria (2 dígitos) + item (4 dígitos) + dígito verificador.
+    /// Fictional, deterministic EAN-13: GS1 prefix "20" (range reserved for internal/in-store use, no collision
+    /// with real products) + "4512" + category (2 digits) + item (4 digits) + check digit.
     /// </summary>
     public static string DemoBarcode(int categoryIndex, int itemNumber)
     {

@@ -16,7 +16,7 @@ public class BarcodeTests(EstokaFactory factory)
 {
     private static int _seq;
 
-    /// <summary>EAN-13 único por teste, fora da faixa da demo (prefixo 29).</summary>
+    /// <summary>Unique EAN-13 per test, outside the demo range (prefix 29).</summary>
     private static string NewBarcode()
     {
         var body = $"29{Interlocked.Increment(ref _seq):0000}{Random.Shared.Next(0, 999999):000000}";

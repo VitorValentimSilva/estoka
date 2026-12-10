@@ -1,6 +1,6 @@
-// Leitura de código de barras pela câmera.
-// Usa a BarcodeDetector API nativa quando existe (Chrome/Edge no Android, macOS, ChromeOS);
-// senão carrega a ZXing (servida localmente em lib/zxing) — funciona também no iPhone/Safari e no Firefox.
+// * Barcode scanning with the camera.
+// * Uses the native BarcodeDetector API when available (Chrome/Edge on Android, macOS, ChromeOS);
+// * otherwise loads ZXing (served locally from lib/zxing) — also works on iPhone/Safari and Firefox.
 const FORMATS = ['ean_13', 'ean_8', 'upc_a', 'upc_e', 'code_128'];
 let stream = null;
 let reader = null;
@@ -50,7 +50,7 @@ export async function start(video, dotnet) {
               await dotnet.invokeMethodAsync('OnDetected', codes[0].rawValue);
               return;
             }
-          } catch { /* quadro ainda não pronto */ }
+          } catch { /* * frame not ready yet */ }
           requestAnimationFrame(loop);
         };
         requestAnimationFrame(loop);

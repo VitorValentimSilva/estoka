@@ -30,21 +30,21 @@ public sealed class Product : SoftDeletableEntity
     public decimal SalePrice { get; private set; }
     public UnitOfMeasure Unit { get; private set; }
 
-    /// <summary>Saldo atual. Só muda via <see cref="RegisterMovement"/> — sempre igual à soma das movimentações.</summary>
+    /// <summary>Current balance. Only changes through <see cref="RegisterMovement"/> — always equal to the sum of the movements.</summary>
     public decimal CurrentStock { get; private set; }
     public decimal MinimumStock { get; private set; }
     public bool IsActive { get; private set; }
     public string? ImageUrl { get; private set; }
 
-    /// <summary>Código de barras GTIN (EAN-13, EAN-8, UPC-A ou GTIN-14), só dígitos. Opcional e único.</summary>
+    /// <summary>GTIN barcode (EAN-13, EAN-8, UPC-A or GTIN-14), digits only. Optional and unique.</summary>
     public string? Barcode { get; private set; }
 
-    /// <summary>Token de concorrência otimista (coluna de sistema <c>xmin</c> do PostgreSQL).</summary>
+    /// <summary>Optimistic concurrency token (PostgreSQL <c>xmin</c> system column).</summary>
     public uint Version { get; private set; }
 
     public bool IsBelowMinimum => CurrentStock < MinimumStock;
 
-    /// <summary>Margem bruta sobre o preço de venda, em percentual.</summary>
+    /// <summary>Gross margin over the sale price, as a percentage.</summary>
     public decimal MarginPercent => SalePrice == 0 ? 0 : Math.Round((SalePrice - CostPrice) / SalePrice * 100, 2);
 
     public void Update(string sku, string name, string? description, Guid categoryId, Guid? supplierId,
@@ -76,9 +76,9 @@ public sealed class Product : SoftDeletableEntity
     public void Deactivate() => IsActive = false;
 
     /// <summary>
-    /// Registra uma movimentação de estoque e atualiza o saldo. A quantidade é informada sempre positiva,
-    /// exceto em <see cref="StockMovementType.Ajuste"/>, em que o sinal indica acréscimo ou redução.
-    /// Lança <see cref="InsufficientStockException"/> se o saldo ficaria negativo.
+    /// Records a stock movement and updates the balance. The quantity is always given as positive,
+    /// except for <see cref="StockMovementType.Ajuste"/>, where the sign means an increase or a decrease.
+    /// Throws <see cref="InsufficientStockException"/> if the balance would become negative.
     /// </summary>
     public StockMovement RegisterMovement(StockMovementType type, decimal quantity, string reason, string? userName,
         DateTimeOffset occurredAt, decimal? unitCost = null, Guid? salesOrderId = null)

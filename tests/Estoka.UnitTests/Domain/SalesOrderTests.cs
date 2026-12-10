@@ -11,8 +11,8 @@ public class SalesOrderTests
     public void Totais_consideram_desconto_por_item_e_do_pedido()
     {
         var order = NewOrder();
-        order.AddItem(TestData.Product(price: 10), 3, discount: 2);   // 28
-        order.AddItem(TestData.Product(price: 4.5m), 2);              // 9
+        order.AddItem(TestData.Product(price: 10), 3, discount: 2);   // * 28
+        order.AddItem(TestData.Product(price: 4.5m), 2);              // * 9
         order.SetDiscount(5);
 
         order.Subtotal.ShouldBe(37);

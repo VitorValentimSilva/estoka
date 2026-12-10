@@ -6,7 +6,7 @@ using Microsoft.Extensions.DependencyInjection;
 
 namespace Estoka.IntegrationTests;
 
-/// <summary>Autorização aplicada nos serviços — independente da tela.</summary>
+/// <summary>Authorization enforced in the services — regardless of the screen.</summary>
 [Collection(AppCollection.Name)]
 public class AuthorizationTests(EstokaFactory factory)
 {

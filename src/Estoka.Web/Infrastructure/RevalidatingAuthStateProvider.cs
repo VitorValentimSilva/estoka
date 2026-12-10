@@ -8,8 +8,8 @@ using Microsoft.Extensions.Options;
 namespace Estoka.Web.Infrastructure;
 
 /// <summary>
-/// Revalida periodicamente o usuário de um circuito aberto: se for desativado ou tiver o security stamp
-/// alterado (troca de papel, por exemplo), a sessão é encerrada.
+/// Periodically revalidates the user of an open circuit: if they are deactivated or their security stamp
+/// changes (a role change, for example), the session ends.
 /// </summary>
 internal sealed class RevalidatingAuthStateProvider(
     ILoggerFactory loggerFactory, IServiceScopeFactory scopeFactory, IOptions<IdentityOptions> options)

@@ -4,8 +4,8 @@ using System.Diagnostics.Metrics;
 namespace Estoka.Application.Common;
 
 /// <summary>
-/// Traces e métricas de negócio (System.Diagnostics, sem dependência do OpenTelemetry na Application).
-/// A Web registra a fonte e o medidor no OpenTelemetry e exporta via OTLP quando configurado.
+/// Business traces and metrics (System.Diagnostics, no OpenTelemetry dependency in the Application layer).
+/// The Web project registers the source and meter in OpenTelemetry and exports via OTLP when configured.
 /// </summary>
 public static class EstokaTelemetry
 {

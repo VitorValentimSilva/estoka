@@ -4,9 +4,9 @@ namespace Estoka.Domain.Customers;
 
 public enum PersonType
 {
-    /// <summary>Pessoa física (CPF).</summary>
+    /// <summary>Individual (CPF).</summary>
     PF = 1,
-    /// <summary>Pessoa jurídica (CNPJ).</summary>
+    /// <summary>Company (CNPJ).</summary>
     PJ = 2,
 }
 
@@ -43,7 +43,7 @@ public sealed class Customer : SoftDeletableEntity
 
     public PersonType Type { get; private set; }
     public string Name { get; private set; }
-    /// <summary>CPF ou CNPJ somente com dígitos.</summary>
+    /// <summary>CPF or CNPJ, digits only.</summary>
     public string Document { get; private set; }
     public string? Email { get; private set; }
     public string? Phone { get; private set; }

@@ -11,9 +11,9 @@ namespace Estoka.Web.Infrastructure;
 internal static class TelemetrySetup
 {
     /// <summary>
-    /// OpenTelemetry: traces (HTTP, banco via Npgsql e casos de uso), métricas (ASP.NET Core, runtime e de negócio) e logs.
-    /// A exportação OTLP liga só quando OTEL_EXPORTER_OTLP_ENDPOINT está definido (ex.: Grafana Cloud, Honeycomb,
-    /// Jaeger/Aspire Dashboard local) — sem ele, nada é enviado e o custo é desprezível.
+    /// OpenTelemetry: traces (HTTP, database through Npgsql and use cases), metrics (ASP.NET Core, runtime and business) and logs.
+    /// OTLP export only turns on when OTEL_EXPORTER_OTLP_ENDPOINT is set (e.g. Grafana Cloud, Honeycomb,
+    /// local Jaeger/Aspire Dashboard) — without it, nothing is sent and the cost is negligible.
     /// </summary>
     public static WebApplicationBuilder AddEstokaTelemetry(this WebApplicationBuilder builder)
     {

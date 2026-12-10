@@ -16,7 +16,7 @@ using Microsoft.Extensions.DependencyInjection;
 
 namespace Estoka.IntegrationTests;
 
-/// <summary>Correções da revisão de bugs/segurança (rodada 1).</summary>
+/// <summary>Fixes from the bug/security review (round 1).</summary>
 [Collection(AppCollection.Name)]
 public class HardeningTests(EstokaFactory factory)
 {
@@ -36,7 +36,7 @@ public class HardeningTests(EstokaFactory factory)
         await using var scope = factory.ScopeAs(Roles.Vendedor);
         var orders = scope.ServiceProvider.GetRequiredService<SalesOrderService>();
 
-        // bruto R$ 100: 6 no item + 4 no pedido = 10% → permitido
+        // * gross R$ 100: 6 on the item + 4 on the order = 10% → allowed
         var ok = await orders.CreateDraftAsync(Order(customerId, productId, 10, itemDiscount: 6, orderDiscount: 4), ct);
         (await orders.GetAsync(ok, ct)).Total.ShouldBe(90m);
 
@@ -164,7 +164,7 @@ public class HardeningTests(EstokaFactory factory)
     }
 }
 
-/// <summary>Factory com limite baixo de login para validar o 429 (banco próprio, isolado dos demais testes).</summary>
+/// <summary>Factory with a low login limit to check the 429 (own database, isolated from the other tests).</summary>
 public sealed class LowRateLimitFactory : EstokaFactory
 {
     protected override void ConfigureWebHost(IWebHostBuilder builder)

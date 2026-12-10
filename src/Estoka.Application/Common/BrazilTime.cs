@@ -1,6 +1,6 @@
 namespace Estoka.Application.Common;
 
-/// <summary>Conversões para o fuso de Brasília. Datas são persistidas em UTC (timestamptz).</summary>
+/// <summary>Conversions to the Brasília time zone. Dates are stored in UTC (timestamptz).</summary>
 public static class BrazilTime
 {
     public static readonly TimeZoneInfo Zone = TimeZoneInfo.FindSystemTimeZoneById("America/Sao_Paulo");
@@ -9,7 +9,7 @@ public static class BrazilTime
 
     public static DateOnly Today(TimeProvider clock) => DateOnly.FromDateTime(ToLocal(clock.GetUtcNow()).DateTime);
 
-    /// <summary>Início (00:00 de Brasília) do dia informado, em UTC.</summary>
+    /// <summary>Start (00:00 Brasília time) of the given day, in UTC.</summary>
     public static DateTimeOffset StartOfDayUtc(DateOnly date)
     {
         var local = date.ToDateTime(TimeOnly.MinValue, DateTimeKind.Unspecified);

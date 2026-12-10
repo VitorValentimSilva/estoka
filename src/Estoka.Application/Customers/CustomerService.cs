@@ -89,7 +89,7 @@ public sealed class CustomerService(IAppDbContextFactory dbFactory, ICurrentUser
         user.Demand(Permission.ManageCustomers);
         await using var db = await dbFactory.CreateAsync(ct);
         var customer = await db.Customers.FirstOrDefaultAsync(c => c.Id == id, ct) ?? throw NotFoundException.For("Cliente");
-        db.Customers.Remove(customer); // soft delete: pedidos antigos continuam referenciando o cliente
+        db.Customers.Remove(customer); // * soft delete: old orders keep referencing the customer
         await db.SaveChangesAsync(ct);
     }
 

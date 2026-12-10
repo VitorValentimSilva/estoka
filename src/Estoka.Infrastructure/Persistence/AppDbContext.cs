@@ -29,7 +29,7 @@ public sealed class AppDbContext(DbContextOptions<AppDbContext> options)
     public DbSet<DataProtectionKey> DataProtectionKeys => Set<DataProtectionKey>();
     public DbSet<SystemSetting> SystemSettings => Set<SystemSetting>();
 
-    /// <summary>Desliga a geração de AuditLog (usado na carga em massa da demonstração).</summary>
+    /// <summary>Turns off AuditLog generation (used by the bulk demo data load).</summary>
     public bool SuppressAudit { get; set; }
 
     protected override void OnModelCreating(ModelBuilder builder)
@@ -62,7 +62,7 @@ public sealed class AppDbContext(DbContextOptions<AppDbContext> options)
 
     protected override void ConfigureConventions(ModelConfigurationBuilder configurationBuilder)
     {
-        // Dinheiro: numeric(18,2). Quantidades sobrescrevem para (18,3) nas configurações.
+        // * Money: numeric(18,2). Quantities override it with (18,3) in the configurations.
         configurationBuilder.Properties<decimal>().HavePrecision(18, 2);
     }
 

@@ -11,8 +11,8 @@ using Microsoft.EntityFrameworkCore.Diagnostics;
 namespace Estoka.Infrastructure.Persistence.Interceptors;
 
 /// <summary>
-/// Antes de cada SaveChanges: preenche CreatedAt/By e UpdatedAt/By, converte exclusões em soft delete
-/// e grava um <see cref="AuditLog"/> com os valores antes/depois (somente campos alterados) na mesma transação.
+/// Before each SaveChanges: fills in CreatedAt/By and UpdatedAt/By, turns deletes into soft deletes
+/// and writes an <see cref="AuditLog"/> with the before/after values (changed fields only) in the same transaction.
 /// </summary>
 public sealed class AuditSaveChangesInterceptor(ICurrentUser currentUser, TimeProvider clock) : SaveChangesInterceptor
 {

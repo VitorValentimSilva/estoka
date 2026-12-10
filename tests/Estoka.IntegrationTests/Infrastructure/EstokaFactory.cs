@@ -10,8 +10,8 @@ using Npgsql;
 namespace Estoka.IntegrationTests.Infrastructure;
 
 /// <summary>
-/// Sobe a aplicação real contra um banco PostgreSQL exclusivo (criado e removido a cada execução).
-/// Configure <c>ESTOKA_TEST_PG</c> para apontar para outro servidor (padrão: Postgres local).
+/// Starts the real app against a dedicated PostgreSQL database (created and dropped on each run).
+/// Set <c>ESTOKA_TEST_PG</c> to point to another server (default: local Postgres).
 /// </summary>
 public class EstokaFactory : WebApplicationFactory<Program>, IAsyncLifetime
 {
@@ -31,14 +31,14 @@ public class EstokaFactory : WebApplicationFactory<Program>, IAsyncLifetime
         builder.UseSetting("Database:RequireSsl", "false");
         builder.UseSetting("Demo:Enabled", "true");
         builder.UseSetting("Api:Key", ApiKey);
-        // Os testes fazem dezenas de logins em segundos: limites altos aqui; o 429 é testado numa factory própria.
+        // ? The tests log in dozens of times in seconds: high limits here; the 429 is tested in its own factory.
         builder.UseSetting("RateLimiting:LoginPerMinute", "100000");
         builder.UseSetting("RateLimiting:ApiPerMinute", "100000");
     }
 
     public async ValueTask InitializeAsync()
     {
-        // Força a inicialização do host (migrations + seed) antes dos testes.
+        // * Forces the host to start (migrations + seed) before the tests.
         _ = Services;
         await Task.CompletedTask;
     }
@@ -53,7 +53,7 @@ public class EstokaFactory : WebApplicationFactory<Program>, IAsyncLifetime
         await cmd.ExecuteNonQueryAsync();
     }
 
-    /// <summary>Cria um escopo de DI autenticado com o papel informado (simula o usuário logado).</summary>
+    /// <summary>Creates an authenticated DI scope with the given role (simulates the logged-in user).</summary>
     public AsyncServiceScope ScopeAs(string role, string name = "Teste")
     {
         var scope = Services.CreateAsyncScope();

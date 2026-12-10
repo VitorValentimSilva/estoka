@@ -10,8 +10,8 @@ using Microsoft.EntityFrameworkCore.Infrastructure;
 namespace Estoka.Application.Abstractions;
 
 /// <summary>
-/// Porta de acesso a dados usada pelos casos de uso. Expõe os DbSets do EF Core diretamente
-/// (sem repositório genérico): o DbContext já é Unit of Work + Repository.
+/// Data access port used by the use cases. Exposes the EF Core DbSets directly
+/// (no generic repository): the DbContext already is a Unit of Work + Repository.
 /// </summary>
 public interface IAppDbContext : IAsyncDisposable, IDisposable
 {
@@ -31,8 +31,8 @@ public interface IAppDbContext : IAsyncDisposable, IDisposable
 }
 
 /// <summary>
-/// Cria um contexto por operação. No Blazor Server o escopo de DI dura o circuito inteiro,
-/// então um DbContext por operação evita contexto compartilhado e dados obsoletos.
+/// Creates one context per operation. In Blazor Server the DI scope lasts the whole circuit,
+/// so one DbContext per operation avoids a shared context and stale data.
 /// </summary>
 public interface IAppDbContextFactory
 {

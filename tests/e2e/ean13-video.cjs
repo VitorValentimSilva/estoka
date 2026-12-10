@@ -1,5 +1,5 @@
-// Gera um vídeo .y4m (formato aceito pelo Chrome como "câmera falsa") com um código EAN-13 desenhado.
-// Usado pelo E2E do leitor de código de barras. Sem dependências.
+// * Generates a .y4m video (format Chrome accepts as a "fake camera") with an EAN-13 code drawn on it.
+// * Used by the barcode scanner E2E. No dependencies.
 const fs = require('node:fs');
 
 const L = ['0001101', '0011001', '0010011', '0111101', '0100011', '0110001', '0101111', '0111011', '0110111', '0001011'];
@@ -22,7 +22,7 @@ function checkDigit(body) {
   return (10 - (sum % 10)) % 10;
 }
 
-/** Mesmo algoritmo do seed (DemoDataSeeder.DemoBarcode). */
+/** Same algorithm as the seed (DemoDataSeeder.DemoBarcode). */
 function demoBarcode(categoryIndex, item) {
   const body = `204512${String(categoryIndex).padStart(2, '0')}${String(item).padStart(4, '0')}`;
   return body + checkDigit(body);

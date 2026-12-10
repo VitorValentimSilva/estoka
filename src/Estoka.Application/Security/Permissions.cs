@@ -5,7 +5,7 @@ public static class Roles
     public const string Admin = "Admin";
     public const string Gerente = "Gerente";
     public const string Vendedor = "Vendedor";
-    /// <summary>Papel técnico atribuído às chamadas da API autenticadas por API key.</summary>
+    /// <summary>Technical role given to API calls authenticated by API key.</summary>
     public const string Api = "Api";
 
     public static readonly string[] UserRoles = [Admin, Gerente, Vendedor];
@@ -22,7 +22,7 @@ public enum Permission
     ManageCustomers,
     ViewOrders,
     ManageOrders,
-    /// <summary>Conceder desconto acima do limite padrão do vendedor (<see cref="Sales.SalesPolicy.MaxSellerDiscountPercent"/>).</summary>
+    /// <summary>Grant discounts above the seller's default limit (<see cref="Sales.SalesPolicy.MaxSellerDiscountPercent"/>).</summary>
     GrantUnlimitedDiscount,
     ViewDashboard,
     ViewReports,
@@ -30,7 +30,7 @@ public enum Permission
     ManageUsers,
 }
 
-/// <summary>Matriz papel → permissões. Fonte única usada pelas policies (tela/API) e pelos serviços.</summary>
+/// <summary>Role → permissions matrix. Single source used by the policies (screens/API) and by the services.</summary>
 public static class RolePermissions
 {
     private static readonly Dictionary<string, HashSet<Permission>> Map = new(StringComparer.OrdinalIgnoreCase)

@@ -1,6 +1,6 @@
 namespace Estoka.Domain.Common;
 
-/// <summary>Violação de regra de negócio. A mensagem é amigável e pode ser exibida ao usuário.</summary>
+/// <summary>Business rule violation. The message is friendly and can be shown to the user.</summary>
 public class DomainException(string message) : Exception(message);
 
 public sealed class InsufficientStockException(string productName, decimal available, decimal requested)

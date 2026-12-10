@@ -1,12 +1,12 @@
 namespace Estoka.Domain.Common;
 
-/// <summary>Base de todas as entidades com identificador Guid (v7, ordenável no tempo).</summary>
+/// <summary>Base of every entity with a Guid identifier (v7, time-sortable).</summary>
 public abstract class Entity
 {
     public Guid Id { get; protected set; } = Guid.CreateVersion7();
 }
 
-/// <summary>Entidade com trilha de criação/alteração preenchida automaticamente pelo interceptor.</summary>
+/// <summary>Entity with a created/updated trail filled in automatically by the interceptor.</summary>
 public interface IAuditable
 {
     DateTimeOffset CreatedAt { get; set; }
@@ -15,7 +15,7 @@ public interface IAuditable
     string? UpdatedBy { get; set; }
 }
 
-/// <summary>Entidade que não é apagada fisicamente — apenas marcada (filtro global no EF Core).</summary>
+/// <summary>Entity that is never physically deleted — only flagged (global filter in EF Core).</summary>
 public interface ISoftDeletable
 {
     bool IsDeleted { get; set; }

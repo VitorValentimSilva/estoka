@@ -38,7 +38,7 @@ public static class UiExtensions
         return d.Length == 8 ? $"{d[..5]}-{d[5..]}" : d;
     }
 
-    /// <summary>Adaptador FluentValidation → MudForm (valida só o campo alterado).</summary>
+    /// <summary>FluentValidation → MudForm adapter (validates only the changed field).</summary>
     public static Func<object, string, Task<IEnumerable<string>>> ForMudForm<T>(this IValidator<T> validator)
         => async (model, propertyName) =>
         {
@@ -46,7 +46,7 @@ public static class UiExtensions
             return result.IsValid ? [] : result.Errors.Select(e => e.ErrorMessage);
         };
 
-    /// <summary>Executa uma ação de UI exibindo snackbar de sucesso ou de erro amigável.</summary>
+    /// <summary>Runs a UI action showing a success snackbar or a friendly error.</summary>
     public static async Task<bool> RunAsync(this ISnackbar snackbar, Func<Task> action, string? success = null, ILogger? logger = null)
     {
         try
@@ -67,6 +67,6 @@ public static class UiExtensions
     public static readonly PatternMask CnpjMask = new("00.000.000/0000-00");
     public static readonly PatternMask CepMask = new("00000-000");
 
-    /// <summary>Fixo (00) 0000-0000; muda para celular (00) 00000-0000 quando o número começa com 9.</summary>
+    /// <summary>Landline (00) 0000-0000; switches to mobile (00) 00000-0000 when the number starts with 9.</summary>
     public static MultiMask PhoneMask => new("(00) 0000-0000", new MaskOption("Celular", "(00) 00000-0000", @"^\(\d\d\) 9"));
 }

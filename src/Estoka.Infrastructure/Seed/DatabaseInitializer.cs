@@ -8,9 +8,9 @@ using Microsoft.Extensions.Options;
 namespace Estoka.Infrastructure.Seed;
 
 /// <summary>
-/// Executado na inicialização: aplica migrations pendentes, garante papéis e, no modo demo,
-/// usuários e dados de demonstração. Em um ambiente maior, as migrations seriam um passo
-/// separado do pipeline de deploy (ex.: <c>dotnet ef migrations bundle</c>).
+/// Runs at startup: applies pending migrations, ensures the roles and, in demo mode,
+/// the demo users and data. In a larger environment, migrations would be a separate
+/// step of the deploy pipeline (e.g. <c>dotnet ef migrations bundle</c>).
 /// </summary>
 public static class DatabaseInitializer
 {

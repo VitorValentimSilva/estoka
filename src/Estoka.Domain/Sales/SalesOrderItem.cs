@@ -21,16 +21,16 @@ public sealed class SalesOrderItem : Entity
     public Guid ProductId { get; private set; }
     public Product? Product { get; private set; }
 
-    /// <summary>Nome e SKU no momento da venda (snapshot).</summary>
+    /// <summary>Name and SKU at the time of sale (snapshot).</summary>
     public string ProductName { get; private set; }
     public string Sku { get; private set; }
 
     public decimal Quantity { get; private set; }
-    /// <summary>Preço de venda unitário no momento do pedido.</summary>
+    /// <summary>Unit sale price at the time of the order.</summary>
     public decimal UnitPrice { get; private set; }
-    /// <summary>Custo unitário no momento do pedido (para margem e curva ABC).</summary>
+    /// <summary>Unit cost at the time of the order (for margin and the ABC curve).</summary>
     public decimal UnitCost { get; private set; }
-    /// <summary>Desconto da linha, em R$.</summary>
+    /// <summary>Line discount, in R$.</summary>
     public decimal Discount { get; private set; }
     public decimal Total { get; private set; }
 

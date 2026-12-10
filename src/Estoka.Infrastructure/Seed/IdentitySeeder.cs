@@ -15,7 +15,7 @@ public sealed class IdentitySeeder(
                 await roleManager.CreateAsync(new IdentityRole(role));
     }
 
-    /// <summary>Garante os usuários de demonstração (ativos, com a senha e o papel padrão).</summary>
+    /// <summary>Ensures the demo users (active, with the default password and role).</summary>
     public async Task EnsureDemoUsersAsync(string password)
     {
         await EnsureRolesAsync();
@@ -36,8 +36,8 @@ public sealed class IdentitySeeder(
             }
             else
             {
-                // A demo é pública: restaura o estado padrão caso alguém tenha mexido — só quando necessário,
-                // para não trocar o security stamp (o que derrubaria as sessões abertas a cada reinício).
+                // ? The demo is public: restores the default state in case someone changed it — only when needed,
+                // ? so the security stamp is not rotated (which would end open sessions on every restart).
                 if (!user.IsActive || user.FullName != fullName || user.LockoutEnd is not null)
                 {
                     user.IsActive = true;
@@ -61,7 +61,7 @@ public sealed class IdentitySeeder(
         }
     }
 
-    /// <summary>Remove usuários criados por visitantes na demonstração pública (mantém só as contas de demo).</summary>
+    /// <summary>Removes users created by visitors on the public demo (keeps only the demo accounts).</summary>
     public async Task<int> RemoveNonDemoUsersAsync()
     {
         var keep = DemoUsers.All.Select(u => u.Email.ToUpperInvariant()).ToArray();

@@ -53,7 +53,7 @@ public sealed record StockPositionReport(DateTimeOffset GeneratedAt, IReadOnlyLi
     public int BelowMinimum => Rows.Count(r => r.IsActive && r.IsBelowMinimum);
 }
 
-/// <summary>Gera arquivos Excel (ClosedXML) e PDF (QuestPDF) dos relatórios.</summary>
+/// <summary>Generates Excel (ClosedXML) and PDF (QuestPDF) report files.</summary>
 public interface IReportExporter
 {
     byte[] ToExcel(SalesReport report);

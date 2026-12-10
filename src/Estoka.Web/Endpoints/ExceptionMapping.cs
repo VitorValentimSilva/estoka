@@ -6,16 +6,16 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace Estoka.Web.Endpoints;
 
-/// <summary>Converte exceções de negócio em ProblemDetails (RFC 9457) nos endpoints HTTP.</summary>
+/// <summary>Turns business exceptions into ProblemDetails (RFC 9457) on the HTTP endpoints.</summary>
 internal sealed class ProblemDetailsExceptionHandler(IProblemDetailsService problemDetails, ILogger<ProblemDetailsExceptionHandler> logger)
     : IExceptionHandler
 {
     public async ValueTask<bool> TryHandleAsync(HttpContext context, Exception exception, CancellationToken ct)
     {
-        // O middleware já reescreveu o path para /erro: usamos o path original da requisição.
+        // ? The middleware already rewrote the path to /erro: we use the request's original path.
         var path = new PathString(context.Features.Get<IExceptionHandlerPathFeature>()?.Path ?? context.Request.Path);
 
-        // Páginas Blazor seguem para a página de erro; tratamos apenas API e downloads.
+        // * Blazor pages go on to the error page; we only handle the API and downloads.
         if (!IsApiOrDownload(path)) return false;
 
         var (status, title) = exception switch
