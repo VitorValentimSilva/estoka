@@ -19,7 +19,7 @@ env:
 
 jobs:
   build-test:
-    name: Build e testes (unitários + integração)
+    name: Build and tests (unit + integration)
     runs-on: ubuntu-latest
     timeout-minutes: 20
     services:
@@ -41,15 +41,15 @@ jobs:
           global-json-file: global.json
       - name: Restore
         run: dotnet restore
-      - name: Build (warnings como erro em src/)
+      - name: Build (warnings as errors in src/)
         run: dotnet build --no-restore -c Release
-      - name: Testes com cobertura
+      - name: Tests with coverage
         run: dotnet test --no-build -c Release --coverage --coverage-output-format cobertura --coverage-output coverage.cobertura.xml
-      - name: Pacotes vulneráveis
+      - name: Vulnerable packages
         run: |
           dotnet list package --vulnerable --include-transitive | tee vulnerable.txt
           if grep -q "has the following vulnerable packages" vulnerable.txt; then exit 1; fi
-      - name: Publicar cobertura
+      - name: Upload coverage
         if: always()
         uses: actions/upload-artifact@v7
         with:
@@ -58,7 +58,7 @@ jobs:
           if-no-files-found: ignore
 
   e2e:
-    name: E2E (Playwright) contra a imagem Docker
+    name: E2E (Playwright) against the Docker image
     runs-on: ubuntu-latest
     needs: build-test
     timeout-minutes: 20
@@ -74,9 +74,9 @@ jobs:
           --health-cmd "pg_isready -U estoka" --health-interval 5s --health-timeout 3s --health-retries 10
     steps:
       - uses: actions/checkout@v7
-      - name: Build da imagem
+      - name: Build the image
         run: docker build -t estoka:ci .
-      - name: Sobe o container (usuário não-root, PORT, URI de conexão)
+      - name: Start the container (non-root user, PORT, connection URI)
         run: |
           docker run -d --name estoka --network host \
             -e PORT=8080 \
@@ -88,19 +88,19 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: 22
-      - name: Instala Playwright
+      - name: Install Playwright
         working-directory: tests/e2e
         run: |
           npm ci
           npx playwright install --with-deps chromium
-      - name: Fluxo do vendedor (login → pedido → confirmação → baixa de estoque)
+      - name: Seller flow (login → order → confirmation → stock deduction)
         run: node tests/e2e/pedido-vendedor.cjs
         env:
           BASE_URL: http://localhost:8080
-      - name: Leitor de código de barras (bipe USB e câmera com vídeo falso)
+      - name: Barcode scanner (USB beep and camera with a fake video)
         run: node tests/e2e/codigo-de-barras.cjs
         env:
           BASE_URL: http://localhost:8080
-      - name: Logs do container
+      - name: Container logs
         if: failure()
         run: docker logs estoka

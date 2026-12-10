@@ -12,7 +12,7 @@
     <Product>Estoka</Product>
   </PropertyGroup>
 
-  <!-- Projetos de produção: warnings viram erros -->
+  <!-- * Production projects: warnings become errors -->
   <PropertyGroup Condition="$(MSBuildProjectDirectory.Contains('/src/')) Or $(MSBuildProjectDirectory.Contains('\src\'))">
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
   </PropertyGroup>

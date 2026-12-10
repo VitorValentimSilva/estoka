@@ -10,7 +10,7 @@ updates:
       opentelemetry:
         patterns: ["OpenTelemetry*"]
     ignore:
-      # O projeto segue o .NET 10 (LTS): majors da Microsoft/EF Core/Npgsql vêm junto com a troca de TargetFramework.
+      # ? The project stays on .NET 10 (LTS): Microsoft/EF Core/Npgsql majors come together with the TargetFramework change.
       - dependency-name: "Microsoft.*"
         update-types: ["version-update:semver-major"]
       - dependency-name: "Npgsql*"
@@ -26,7 +26,7 @@ updates:
     schedule:
       interval: monthly
     ignore:
-      # Imagens acompanham o TargetFramework (net10.0); o .NET 11 é uma migração à parte.
+      # ? Images follow the TargetFramework (net10.0); .NET 11 is a separate migration.
       - dependency-name: "dotnet/*"
         update-types: ["version-update:semver-major"]
   - package-ecosystem: npm

@@ -1,26 +1,26 @@
-# Blueprint do Render (https://render.com/docs/blueprint-spec)
-# O banco fica no Neon (PostgreSQL serverless, região AWS us-east-1): cole a connection string em ConnectionStrings__Default.
+# * Render Blueprint (https://render.com/docs/blueprint-spec)
+# * The database lives on Neon (serverless PostgreSQL, AWS us-east-1 region): paste the connection string into ConnectionStrings__Default.
 services:
   - type: web
     name: estoka
     runtime: docker
     plan: free
-    region: virginia           # região do Render mais próxima do Brasil; crie o Neon em AWS us-east-1 (N. Virginia)
+    region: virginia           # closest Render region to Brazil; create the Neon project in AWS us-east-1 (N. Virginia)
     dockerfilePath: ./Dockerfile
-    healthCheckPath: /health/live   # não consulta o banco: deixa o Neon suspender quando não há uso
+    healthCheckPath: /health/live   # does not query the database: lets Neon suspend when idle
     autoDeploy: true
     envVars:
       - key: ConnectionStrings__Default
-        sync: false            # postgresql://usuario:senha@host/neondb?sslmode=require
+        sync: false            # postgresql://user:password@host/neondb?sslmode=require
       - key: Demo__Enabled
         value: "true"
       - key: Demo__ResetHour
         value: "4"
       - key: Api__Key
-        value: "estoka-demo-key"   # chave PÚBLICA da demo (só papel "Api": sem custo; dados resetados diariamente)
+        value: "estoka-demo-key"   # PUBLIC demo key (only the "Api" role: no cost data; data reset daily)
       - key: Api__ShowKeyInDocs
-        value: "true"              # Scalar já vem com a chave preenchida. Em produção real: generateValue + "false"
-      # - key: OTEL_EXPORTER_OTLP_ENDPOINT   # opcional: Grafana Cloud, Honeycomb, etc.
+        value: "true"              # Scalar comes with the key pre-filled. In a real production setup: generateValue + "false"
+      # - key: OTEL_EXPORTER_OTLP_ENDPOINT   # optional: Grafana Cloud, Honeycomb, etc.
       #   sync: false
       - key: Branding__AuthorName
         value: "Vitor Valentim Silva"
