@@ -1,99 +1,91 @@
-# Estoka — gestão de estoque e vendas para pequenas empresas
+# Estoka — inventory and sales management for small businesses
 
-[![CI](https://github.com/VitorValentimSilva/estoka/actions/workflows/ci.yml/badge.svg)](https://github.com/VitorValentimSilva/estoka/actions/workflows/ci.yml) ![.NET 10](https://img.shields.io/badge/.NET-10-512BD4) ![Blazor](https://img.shields.io/badge/Blazor-Interactive%20Server-5C2D91) ![EF Core](https://img.shields.io/badge/EF%20Core-10-0F766E) ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-18-336791) ![Tests](https://img.shields.io/badge/testes-123%20%2B%20E2E-16A34A)
+**English** | [Português](README.pt-BR.md)
 
-**Demo:** https://estoka-bbzi.onrender.com · usuários `admin@estoka.app`, `gerente@estoka.app`, `vendedor@estoka.app` — senha `Demo@1234` (plano gratuito: o primeiro acesso após inatividade pode levar ~50 s)
-**API:** https://estoka-bbzi.onrender.com/scalar · chave de demonstração `estoka-demo-key`
+> **Fictional portfolio project.** The company, customers, products and orders in the demo are made up.
 
----
+[![CI](https://github.com/VitorValentimSilva/estoka/actions/workflows/ci.yml/badge.svg)](https://github.com/VitorValentimSilva/estoka/actions/workflows/ci.yml) ![.NET 10](https://img.shields.io/badge/.NET-10-512BD4) ![Blazor](https://img.shields.io/badge/Blazor-Interactive%20Server-5C2D91) ![EF Core](https://img.shields.io/badge/EF%20Core-10-0F766E) ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-18-336791) ![Tests](https://img.shields.io/badge/tests-123%20%2B%20E2E-16A34A)
 
-## 🇺🇸 In English (for clients)
+**Demo:** https://estoka-bbzi.onrender.com · users `admin@estoka.app`, `gerente@estoka.app`, `vendedor@estoka.app` — password `Demo@1234` (free tier: the first visit after inactivity can take ~50 s)
+**API:** https://estoka-bbzi.onrender.com/scalar · demo key `estoka-demo-key`
 
-**Estoka** is a production-style inventory & sales back office for small businesses, built by me as a portfolio project. The demo is configured for a *fictional* wholesale distributor in Campinas, Brazil.
+## What it is
+
+**Estoka** is a production-style inventory and sales back office for small businesses: products, customers and suppliers, stock control through movements, sales orders that deduct stock automatically, a dashboard, reports with export and a full audit trail. The user interface is in Brazilian Portuguese.
+
+The demo is set up for a *fictional* wholesale distributor, **Distribuidora Bom Preço (Campinas, Brazil)**, with ~120 products, 60 customers (valid generated CPF/CNPJ) and ~260 orders from the last 90 days. The data is recreated every day at 4am (Brasília time).
 
 - **Stack:** .NET 10, Blazor Web App (Interactive Server) + MudBlazor, EF Core 10 + PostgreSQL, ASP.NET Core Identity, Minimal APIs with native OpenAPI + Scalar, QuestPDF, ClosedXML, Docker.
 - **Architecture:** lean Clean Architecture (Domain / Application / Infrastructure / Web), business rules in the domain, authorization enforced in the services (not only in the UI).
 - **Highlights:** stock can never go negative; confirming an order writes stock movements in one transaction; **optimistic concurrency** with PostgreSQL `xmin` (two users racing for the last unit → only one wins, with a friendly message); automatic **audit trail** (before/after JSON) via an EF Core interceptor; soft delete with global query filters; role-based access (Admin / Manager / Salesperson — salespeople never see cost or margin); daily-reset demo data.
 - **Barcode scanning:** GTIN/EAN-13 per product, USB scanners and phone camera (native BarcodeDetector with a self-hosted ZXing fallback) in sales orders and stock entries — covered by an end-to-end test that feeds a generated EAN-13 video to Chrome as a fake camera.
-- **Quality & ops:** 123 unit + integration tests against a real PostgreSQL (WebApplicationFactory) plus a Playwright end-to-end flow, all running in GitHub Actions (with coverage and a vulnerable-package gate). OpenTelemetry traces/metrics (OTLP), rate limiting, CSP/HSTS security headers, a non-root multi-stage Dockerfile, docker-compose and a Render blueprint.
+- **Quality and ops:** 123 unit + integration tests against a real PostgreSQL (WebApplicationFactory) plus a Playwright end-to-end flow, all running in GitHub Actions (with coverage and a vulnerable-package gate). OpenTelemetry traces/metrics (OTLP), rate limiting, CSP/HSTS security headers, a non-root multi-stage Dockerfile, docker-compose and a Render blueprint.
 
-I build this kind of system for clients — internal tools, dashboards, APIs and integrations in .NET.
+## Screenshots
 
----
-
-## O que é
-
-O **Estoka** é um painel administrativo de **estoque e vendas** para pequenas empresas: cadastro de produtos, clientes e fornecedores, controle de estoque por movimentações, pedidos de venda com baixa automática, dashboard, relatórios com exportação e auditoria completa.
-
-A demonstração vem configurada para a empresa fictícia **Distribuidora Bom Preço (Campinas – SP)**, com ~120 produtos, 60 clientes (CPF/CNPJ válidos gerados) e ~260 pedidos dos últimos 90 dias. Os dados são recriados todos os dias às 4h (horário de Brasília).
-
-> Projeto fictício desenvolvido para portfólio por **Vitor Valentim Silva**.
-
-## Prints
-
-| Dashboard | Dashboard (tema escuro) |
+| Dashboard | Dashboard (dark theme) |
 |---|---|
-| ![Dashboard](docs/screenshots/dashboard-desktop.png) | ![Dashboard escuro](docs/screenshots/dashboard-desktop-escuro.png) |
+| ![Dashboard](docs/screenshots/dashboard-desktop.png) | ![Dark dashboard](docs/screenshots/dashboard-desktop-escuro.png) |
 
-| Produtos | Pedido |
+| Products | Order |
 |---|---|
-| ![Produtos](docs/screenshots/produtos-desktop.png) | ![Pedido](docs/screenshots/pedido-desktop.png) |
+| ![Products](docs/screenshots/produtos-desktop.png) | ![Order](docs/screenshots/pedido-desktop.png) |
 
-| Curva ABC | Auditoria (antes/depois) |
+| ABC curve | Audit (before/after) |
 |---|---|
-| ![Curva ABC](docs/screenshots/relatorio-curva-abc-desktop.png) | ![Auditoria](docs/screenshots/auditoria-desktop.png) |
+| ![ABC curve](docs/screenshots/relatorio-curva-abc-desktop.png) | ![Audit](docs/screenshots/auditoria-desktop.png) |
 
-| Login (acesso de demonstração) | Estoque | API (Scalar) |
+| Login (demo access) | Stock | API (Scalar) |
 |---|---|---|
-| ![Login](docs/screenshots/login-desktop.png) | ![Estoque](docs/screenshots/estoque-desktop.png) | ![API](docs/screenshots/api-scalar-desktop.png) |
+| ![Login](docs/screenshots/login-desktop.png) | ![Stock](docs/screenshots/estoque-desktop.png) | ![API](docs/screenshots/api-scalar-desktop.png) |
 
-**Celular (390px):**
+**Mobile (390px):**
 
-| Login | Dashboard | Dashboard escuro | Produtos | Pedido | Curva ABC |
+| Login | Dashboard | Dark dashboard | Products | Order | ABC curve |
 |---|---|---|---|---|---|
 | ![](docs/screenshots/login-mobile.png) | ![](docs/screenshots/dashboard-mobile.png) | ![](docs/screenshots/dashboard-mobile-escuro.png) | ![](docs/screenshots/produtos-mobile.png) | ![](docs/screenshots/pedido-mobile.png) | ![](docs/screenshots/relatorio-curva-abc-mobile.png) |
 
-## Funcionalidades por papel
+## Features by role
 
-| Funcionalidade | Admin | Gerente | Vendedor |
+| Feature | Admin | Manager | Salesperson |
 |---|:-:|:-:|:-:|
-| Dashboard (faturamento, pedidos, ticket médio, gráficos, alertas) | ✅ | ✅ | ✅ |
-| Produtos — consultar preço e estoque | ✅ | ✅ | ✅ |
-| Produtos — **ver custo e margem** | ✅ | ✅ | ❌ |
-| Produtos, categorias e fornecedores — cadastrar/editar/excluir | ✅ | ✅ | ❌ |
-| Clientes — CRUD (CPF/CNPJ validados, máscaras) | ✅ | ✅ | ✅ |
-| Pedidos — criar, confirmar, faturar, entregar, cancelar, PDF | ✅ | ✅ | ✅ (sem alterar preço de tabela) |
-| Desconto acima de 10% do valor bruto | ✅ | ✅ | ❌ |
-| Leitor de código de barras (USB ou câmera) no pedido | ✅ | ✅ | ✅ |
-| Estoque — consultar movimentações | ✅ | ✅ | ✅ |
-| Estoque — registrar entrada e ajuste de inventário | ✅ | ✅ | ❌ |
-| Relatórios (vendas, curva ABC, posição de estoque) + Excel/PDF | ✅ | ✅ | ❌ |
-| Auditoria (quem alterou o quê, antes/depois) | ✅ | ✅ | ❌ |
-| Usuários (criar, mudar papel, desativar) | ✅ | ❌ | ❌ |
+| Dashboard (revenue, orders, average ticket, charts, alerts) | ✅ | ✅ | ✅ |
+| Products — look up price and stock | ✅ | ✅ | ✅ |
+| Products — **see cost and margin** | ✅ | ✅ | ❌ |
+| Products, categories and suppliers — create/edit/delete | ✅ | ✅ | ❌ |
+| Customers — CRUD (validated CPF/CNPJ, input masks) | ✅ | ✅ | ✅ |
+| Orders — create, confirm, invoice, deliver, cancel, PDF | ✅ | ✅ | ✅ (cannot change the list price) |
+| Discount above 10% of the gross amount | ✅ | ✅ | ❌ |
+| Barcode scanner (USB or camera) on the order | ✅ | ✅ | ✅ |
+| Stock — view movements | ✅ | ✅ | ✅ |
+| Stock — register stock-in and inventory adjustment | ✅ | ✅ | ❌ |
+| Reports (sales, ABC curve, stock position) + Excel/PDF | ✅ | ✅ | ❌ |
+| Audit (who changed what, before/after) | ✅ | ✅ | ❌ |
+| Users (create, change role, deactivate) | ✅ | ❌ | ❌ |
 
-As permissões ficam numa matriz única (`RolePermissions`) usada **tanto** pelas policies da interface/rotas **quanto** pelos serviços — um Vendedor que chame o serviço diretamente recebe `ForbiddenException`, e o DTO de produto chega sem custo/margem.
+Permissions live in a single matrix (`RolePermissions`) used **both** by the UI/route policies **and** by the services — a Salesperson calling a service directly gets a `ForbiddenException`, and the product DTO arrives without cost/margin.
 
-## Arquitetura
+## Architecture
 
 ```mermaid
 flowchart TB
     subgraph Web["Estoka.Web — Blazor Interactive Server + Minimal APIs"]
-        UI["Páginas MudBlazor<br/>(AuthorizeView, policies)"]
+        UI["MudBlazor pages<br/>(AuthorizeView, policies)"]
         API["/api/v1 (API key)<br/>OpenAPI + Scalar"]
-        DOCS["Downloads PDF/Excel"]
+        DOCS["PDF/Excel downloads"]
     end
-    subgraph App["Estoka.Application — casos de uso"]
-        SVC["Serviços (ProductService, SalesOrderService...)<br/>DTOs · FluentValidation · autorização"]
-        PORTS["Portas: IAppDbContext, ICurrentUser,<br/>IReportExporter, IUserAdminService"]
+    subgraph App["Estoka.Application — use cases"]
+        SVC["Services (ProductService, SalesOrderService...)<br/>DTOs · FluentValidation · authorization"]
+        PORTS["Ports: IAppDbContext, ICurrentUser,<br/>IReportExporter, IUserAdminService"]
     end
-    subgraph Dom["Estoka.Domain — regras de negócio"]
+    subgraph Dom["Estoka.Domain — business rules"]
         ENT["Product · StockMovement · SalesOrder<br/>Customer · Category · Supplier · AuditLog"]
     end
     subgraph Infra["Estoka.Infrastructure"]
-        EF["AppDbContext (EF Core + Npgsql)<br/>configurações · migrations · interceptor de auditoria"]
+        EF["AppDbContext (EF Core + Npgsql)<br/>configurations · migrations · audit interceptor"]
         ID["ASP.NET Core Identity"]
         EXP["QuestPDF · ClosedXML"]
-        SEED["Seed demo + reset diário"]
+        SEED["Demo seed + daily reset"]
     end
     DB[(PostgreSQL)]
 
@@ -102,62 +94,62 @@ flowchart TB
     DOCS --> SVC
     SVC --> ENT
     SVC --> PORTS
-    Infra -. implementa .-> PORTS
+    Infra -. implements .-> PORTS
     EF --> DB
     ID --> DB
 ```
 
 ```
 src/
-  Estoka.Domain/          entidades, enums, regras (estoque, fluxo do pedido), CPF/CNPJ
-  Estoka.Application/     serviços de caso de uso, DTOs, validadores, permissões, portas
+  Estoka.Domain/          entities, enums, rules (stock, order flow), CPF/CNPJ
+  Estoka.Application/     use-case services, DTOs, validators, permissions, ports
   Estoka.Infrastructure/  EF Core, migrations, interceptor, Identity, seed, PDF/Excel
-  Estoka.Web/             Blazor (páginas/componentes), API mínima, autenticação, Program.cs
+  Estoka.Web/             Blazor (pages/components), minimal API, authentication, Program.cs
 tests/
-  Estoka.UnitTests/         domínio, validações, connection string, agenda do reset
-  Estoka.IntegrationTests/  WebApplicationFactory + PostgreSQL real
-  e2e/                      Playwright: fluxo do vendedor e geração dos prints
+  Estoka.UnitTests/         domain, validations, connection string, reset schedule
+  Estoka.IntegrationTests/  WebApplicationFactory + real PostgreSQL
+  e2e/                      Playwright: salesperson flow, barcode scanner and screenshots
 ```
 
-## Decisões técnicas
+## Technical decisions
 
-**Concorrência otimista com `xmin`.** `Product` e `SalesOrder` usam a coluna de sistema `xmin` do PostgreSQL como token de concorrência (`IsRowVersion()`), sem coluna extra. Confirmar um pedido roda numa transação: carrega pedido e produtos, gera as movimentações de **SAÍDA** e salva. Se outro pedido mexeu no mesmo produto no meio do caminho, o `UPDATE ... WHERE xmin = @old` não afeta linhas → `DbUpdateConcurrencyException` → o serviço refaz a operação do zero com dados frescos (até 3 tentativas). Se o estoque não for mais suficiente, a regra de domínio responde com *"Estoque insuficiente para..."*. O teste de integração dispara dois pedidos simultâneos pelo último item: exatamente um confirma. Há ainda um `CHECK (current_stock >= 0)` no banco como última linha de defesa.
+**Optimistic concurrency with `xmin`.** `Product` and `SalesOrder` use PostgreSQL's `xmin` system column as the concurrency token (`IsRowVersion()`), with no extra column. Confirming an order runs in a transaction: it loads the order and products, generates the **SAIDA** (stock-out) movements and saves. If another order touched the same product in the meantime, `UPDATE ... WHERE xmin = @old` affects no rows → `DbUpdateConcurrencyException` → the service redoes the operation from scratch with fresh data (up to 3 attempts). If the stock is no longer enough, the domain rule answers with *"Estoque insuficiente para..."*. The integration test fires two simultaneous orders for the last item: exactly one is confirmed. There is also a `CHECK (current_stock >= 0)` in the database as the last line of defense.
 
-**Estoque = soma das movimentações.** O saldo só muda via `Product.RegisterMovement(...)`, que valida e devolve o lançamento (com quantidade *com sinal* e saldo após). Assim o estoque é sempre auditável — e há teste garantindo que `current_stock == SUM(stock_movements.quantity)` para todos os produtos.
+**Stock = sum of the movements.** The balance only changes through `Product.RegisterMovement(...)`, which validates and returns the entry (with a *signed* quantity and the balance after). So stock is always auditable — and a test guarantees that `current_stock == SUM(stock_movements.quantity)` for every product.
 
-**Auditoria por interceptor do EF Core.** Um `SaveChangesInterceptor` preenche `CreatedAt/By` e `UpdatedAt/By`, converte exclusões em *soft delete* e grava `AuditLog` com os valores **antes/depois** (só campos alterados, em `jsonb`) — na mesma transação do `SaveChanges`. Nenhum serviço precisa lembrar de auditar; a tela de Auditoria mostra o diff.
+**Auditing through an EF Core interceptor.** A `SaveChangesInterceptor` fills in `CreatedAt/By` and `UpdatedAt/By`, turns deletes into *soft deletes* and writes an `AuditLog` with the **before/after** values (changed fields only, as `jsonb`) — in the same transaction as `SaveChanges`. No service has to remember to audit; the Audit screen shows the diff.
 
-**Sem repositório genérico.** O `DbContext` já é Unit of Work + Repository. Um `IRepository<T>` genérico em cima dele esconde recursos (projeções, `Include`, `ILike`, `ExecuteUpdate`), duplica abstrações e piora a performance. Os serviços usam `IAppDbContext` (interface com os `DbSet`s) — testável e explícito. A Application assume dependência do provider PostgreSQL (busca com `ILIKE` + índices trigram) por pragmatismo: o produto é PostgreSQL-first.
+**No generic repository.** `DbContext` already is a Unit of Work + Repository. A generic `IRepository<T>` on top of it hides features (projections, `Include`, `ILike`, `ExecuteUpdate`), duplicates abstractions and hurts performance. The services use `IAppDbContext` (an interface exposing the `DbSet`s) — testable and explicit. The Application layer depends on the PostgreSQL provider (search with `ILIKE` + trigram indexes) on purpose: the product is PostgreSQL-first.
 
-**Um `DbContext` por operação.** No Blazor Server o escopo de DI vive o circuito inteiro; um `DbContext` longo vira cache obsoleto e não suporta operações concorrentes. Os serviços pedem um contexto novo à `IAppDbContextFactory` a cada operação (fábrica *scoped*, para o interceptor enxergar o usuário logado).
+**One `DbContext` per operation.** In Blazor Server the DI scope lives for the whole circuit; a long-lived `DbContext` becomes a stale cache and does not support concurrent operations. The services ask `IAppDbContextFactory` for a fresh context on each operation (a *scoped* factory, so the interceptor sees the logged-in user).
 
-**Interactive Server.** Para um painel interno, o Blazor Server entrega UI rica com C# de ponta a ponta, sem duplicar contratos numa API para o front, com o código e os dados sensíveis (custos!) só no servidor. Trade-offs: conexão SignalR por usuário e latência sensível — aceitáveis para o público de um back office. A tela de login é SSR estático (cookie + antiforgery), sem circuito.
+**Interactive Server.** For an internal dashboard, Blazor Server delivers a rich UI with C# end to end, without duplicating contracts in an API for the front end, and with the code and the sensitive data (costs!) staying on the server. Trade-offs: a SignalR connection per user and latency sensitivity — acceptable for a back office. The login page is static SSR (cookie + antiforgery), with no circuit.
 
-**Usuário corrente no circuito.** `HttpContext` não existe durante o circuito; um `CircuitHandler` sincroniza o `ICurrentUser` com o `AuthenticationStateProvider` (que revalida a sessão a cada minuto — usuário desativado ou com papel alterado perde o acesso).
+**Current user in the circuit.** There is no `HttpContext` during the circuit; a `CircuitHandler` keeps `ICurrentUser` in sync with the `AuthenticationStateProvider` (which revalidates the session every minute — a deactivated user, or one whose role changed, loses access).
 
-**Datas e dinheiro.** Datas em UTC (`timestamptz`) e exibidas em horário de Brasília; dinheiro em `numeric(18,2)`, quantidades em `numeric(18,3)`, formatados em pt-BR.
+**Dates and money.** Dates in UTC (`timestamptz`) and shown in Brasília time; money as `numeric(18,2)`, quantities as `numeric(18,3)`, formatted for pt-BR.
 
-**Segurança.** Além da autorização nos serviços: limite de requisições por IP no login (10/min) e na API (120/min) com resposta 429; lockout do Identity por conta; cabeçalhos `Content-Security-Policy`, `HSTS`, `X-Content-Type-Options`, `Referrer-Policy` e `Permissions-Policy`; cookie `HttpOnly`/`SameSite`; antiforgery no login e no logout; proteção contra *open redirect* no retorno do login; API key comparada em tempo constante; `/health` sem detalhes de erro fora de desenvolvimento; dependências verificadas no CI (`dotnet list package --vulnerable`) e atualizadas pelo Dependabot. Na demo pública, as três contas de demonstração não podem ser desativadas nem ter o papel trocado, e usuários criados por visitantes somem no reset diário.
+**Security.** Besides authorization in the services: per-IP rate limits on login (10/min) and on the API (120/min) answering 429; Identity lockout per account; `Content-Security-Policy`, `HSTS`, `X-Content-Type-Options`, `Referrer-Policy` and `Permissions-Policy` headers; `HttpOnly`/`SameSite` cookie; antiforgery on login and logout; *open redirect* protection on the login return URL; constant-time API key comparison; `/health` without error details outside development; dependencies checked in CI (`dotnet list package --vulnerable`) and updated by Dependabot. On the public demo, the three demo accounts cannot be deactivated or have their role changed, and users created by visitors disappear on the daily reset.
 
-**Observabilidade (OpenTelemetry).** Traces de HTTP, das consultas ao PostgreSQL (Npgsql) e dos casos de uso críticos ("Confirmar pedido", "Cancelar pedido"); métricas de ASP.NET Core, runtime e de negócio (`estoka.orders.confirmed`, `estoka.orders.revenue`, `estoka.orders.canceled`, `estoka.stock.movements`, `estoka.concurrency.retries`); logs estruturados. A exportação OTLP liga ao definir `OTEL_EXPORTER_OTLP_ENDPOINT` (Grafana Cloud, Honeycomb, Jaeger ou o Aspire Dashboard local).
+**Observability (OpenTelemetry).** Traces for HTTP, PostgreSQL queries (Npgsql) and the critical use cases ("Confirm order", "Cancel order"); metrics for ASP.NET Core, the runtime and the business (`estoka.orders.confirmed`, `estoka.orders.revenue`, `estoka.orders.canceled`, `estoka.stock.movements`, `estoka.concurrency.retries`); structured logs. OTLP export turns on when `OTEL_EXPORTER_OTLP_ENDPOINT` is set (Grafana Cloud, Honeycomb, Jaeger or the local Aspire Dashboard).
 
-**Código de barras.** Cada produto pode ter um GTIN (EAN-13, EAN-8, UPC-A ou GTIN-14) validado pelo dígito verificador GS1 e único no catálogo. Leitores USB funcionam como teclado (digitam e enviam Enter): o campo "Bipar produto" adiciona 1 unidade ao pedido a cada leitura, ou seleciona o produto na entrada/ajuste de estoque. Pelo celular, o botão de câmera usa a `BarcodeDetector` API nativa quando existe e, senão, a ZXing servida localmente (respeita a CSP; funciona no iPhone/Safari). Os códigos da demo usam o prefixo GS1 "20", reservado para uso interno, para não colidir com produtos reais.
+**Barcodes.** Each product can have a GTIN (EAN-13, EAN-8, UPC-A or GTIN-14) validated by the GS1 check digit and unique in the catalog. USB scanners work as a keyboard (they type and send Enter): the "Bipar produto" field adds 1 unit to the order on every scan, or selects the product on stock-in/adjustment. On a phone, the camera button uses the native `BarcodeDetector` API when it exists and otherwise ZXing served locally (it respects the CSP and works on iPhone/Safari). The demo codes use GS1 prefix "20", reserved for internal use, so they never collide with real products.
 
-**Migrations no startup.** O app aplica migrations ao iniciar (`Database.MigrateAsync`) — prático para a demo e um único container. Num ambiente maior, isso vira um passo do pipeline de deploy (ex.: `dotnet ef migrations bundle`), com aprovação e rollback controlados.
+**Migrations on startup.** The app applies migrations when it starts (`Database.MigrateAsync`) — handy for the demo and a single container. In a larger environment this becomes a step of the deploy pipeline (e.g. `dotnet ef migrations bundle`), with controlled approval and rollback.
 
-## Como rodar
+## Running it
 
-### Docker Compose (mais simples)
+### Docker Compose (simplest)
 
 ```bash
 docker compose up --build
 ```
 
-Acesse http://localhost:8080 e entre com um dos usuários de demonstração. A API fica em http://localhost:8080/scalar (chave `estoka-demo-key`).
+Open http://localhost:8080 and log in with one of the demo users. The API is at http://localhost:8080/scalar (key `estoka-demo-key`).
 
-### `dotnet run` (desenvolvimento)
+### `dotnet run` (development)
 
-Pré-requisitos: .NET 10 SDK e PostgreSQL 16+ (o CI usa o 18) com um usuário/banco `estoka` (senha `estoka`), ou ajuste `ConnectionStrings:Default`.
+Requirements: .NET 10 SDK and PostgreSQL 16+ (CI uses 18) with an `estoka` user/database (password `estoka`), or adjust `ConnectionStrings:Default`.
 
 ```bash
 dotnet tool restore
@@ -167,64 +159,64 @@ dotnet tool restore
 dotnet run --project src/Estoka.Web
 ```
 
-As migrations e os dados de demonstração são aplicados na primeira execução.
+Migrations and demo data are applied on the first run.
 
-Criar uma nova migration:
+Creating a new migration:
 
 ```bash
-dotnet ef migrations add NomeDaMigration -p src/Estoka.Infrastructure -s src/Estoka.Web -o Persistence/Migrations
+dotnet ef migrations add MigrationName -p src/Estoka.Infrastructure -s src/Estoka.Web -o Persistence/Migrations
 ```
 
-## Variáveis de ambiente
+## Environment variables
 
-| Variável | Padrão | Descrição |
+| Variable | Default | Description |
 |---|---|---|
-| `ConnectionStrings__Default` | `Host=localhost;Database=estoka;...` | Formato .NET **ou** URI (`postgresql://user:pass@host/db?sslmode=require`) |
-| `Database__RequireSsl` | `true` em Production | Força `SSL Mode=Require` |
-| `PORT` | — | Porta HTTP (o Render define); sem ela, 8080 no container |
-| `Demo__Enabled` | `true` | Seed automático, usuários de demo, faixa de aviso e reset diário |
-| `Demo__ResetHour` | `4` | Hora (Brasília) do reset diário da demo |
-| `Demo__Password` | `Demo@1234` | Senha dos usuários de demonstração |
-| `Api__Key` | `estoka-demo-key` | Chave aceita no cabeçalho `X-Api-Key` |
-| `Api__ShowKeyInDocs` | `true` (demo) | Pré-preenche a chave no Scalar — use `false` quando a chave for secreta |
-| `RateLimiting__LoginPerMinute` / `__ApiPerMinute` | `10` / `120` | Limite por IP no login e na API |
-| `OTEL_EXPORTER_OTLP_ENDPOINT` | — | Liga a exportação OpenTelemetry (traces, métricas e logs) |
-| `OTEL_SERVICE_NAME` | `estoka` | Nome do serviço na telemetria |
-| `Branding__CompanyName` / `__CompanyCity` | Distribuidora Bom Preço / Campinas – SP | Empresa exibida no painel e nos PDFs |
-| `Branding__AuthorName` / `__AuthorUrl` / `__RepositoryUrl` | — | Rodapé "Projeto fictício desenvolvido para portfólio por..." |
+| `ConnectionStrings__Default` | `Host=localhost;Database=estoka;...` | .NET format **or** URI (`postgresql://user:pass@host/db?sslmode=require`) |
+| `Database__RequireSsl` | `true` in Production | Forces `SSL Mode=Require` |
+| `PORT` | — | HTTP port (Render sets it); without it, 8080 in the container |
+| `Demo__Enabled` | `true` | Automatic seed, demo users, notice banner and daily reset |
+| `Demo__ResetHour` | `4` | Hour (Brasília) of the daily demo reset |
+| `Demo__Password` | `Demo@1234` | Password of the demo users |
+| `Api__Key` | `estoka-demo-key` | Key accepted in the `X-Api-Key` header |
+| `Api__ShowKeyInDocs` | `true` (demo) | Pre-fills the key in Scalar — use `false` when the key is secret |
+| `RateLimiting__LoginPerMinute` / `__ApiPerMinute` | `10` / `120` | Per-IP limit on login and on the API |
+| `OTEL_EXPORTER_OTLP_ENDPOINT` | — | Turns on OpenTelemetry export (traces, metrics and logs) |
+| `OTEL_SERVICE_NAME` | `estoka` | Service name in the telemetry |
+| `Branding__CompanyName` / `__CompanyCity` | Distribuidora Bom Preço / Campinas – SP | Company shown in the dashboard and the PDFs |
+| `Branding__AuthorName` / `__AuthorUrl` / `__RepositoryUrl` | — | Footer "Fictional project made for a portfolio by..." |
 
-## API REST
+## REST API
 
-Base `/api/v1`, autenticação por `X-Api-Key`, erros em **ProblemDetails** (RFC 9457), documentação OpenAPI nativa em `/openapi/v1.json` e UI do **Scalar** em `/scalar`.
+Base `/api/v1`, authentication by `X-Api-Key`, errors as **ProblemDetails** (RFC 9457), native OpenAPI at `/openapi/v1.json` and the **Scalar** UI at `/scalar`.
 
-| Método | Rota | Descrição |
+| Method | Route | Description |
 |---|---|---|
-| GET | `/products?search=&categoryId=&belowMinimum=&page=&pageSize=` | Produtos ativos (sem custo) |
-| GET | `/products/{id}` | Detalhe do produto |
-| GET | `/products/barcode/{code}` | Produto pelo código de barras (404 se não existir, 422 se o dígito verificador for inválido) |
-| GET | `/stock/movements?productId=&type=&from=&to=` | Movimentações de estoque |
-| GET | `/stock/low` | Produtos abaixo do mínimo |
-| GET | `/customers?search=` | Busca de clientes |
-| GET | `/orders?status=&from=&to=&customerId=` | Pedidos |
-| GET | `/orders/{id}` | Pedido com itens |
-| POST | `/orders` | Cria pedido (rascunho); `"confirm": true` já confirma e baixa o estoque |
-| POST | `/orders/{id}/confirm` · `/orders/{id}/cancel` | Fluxo do pedido |
+| GET | `/products?search=&categoryId=&belowMinimum=&page=&pageSize=` | Active products (no cost) |
+| GET | `/products/{id}` | Product detail |
+| GET | `/products/barcode/{code}` | Product by barcode (404 if it does not exist, 422 if the check digit is invalid) |
+| GET | `/stock/movements?productId=&type=&from=&to=` | Stock movements |
+| GET | `/stock/low` | Products below the minimum |
+| GET | `/customers?search=` | Customer search |
+| GET | `/orders?status=&from=&to=&customerId=` | Orders |
+| GET | `/orders/{id}` | Order with items |
+| POST | `/orders` | Creates an order (draft); `"confirm": true` confirms it right away and deducts stock |
+| POST | `/orders/{id}/confirm` · `/orders/{id}/cancel` | Order flow |
 
 ```bash
 curl -X POST http://localhost:8080/api/v1/orders -H "X-Api-Key: estoka-demo-key" -H "Content-Type: application/json" -d '{"customerId":"<id>","paymentMethod":"Pix","items":[{"productId":"<id>","quantity":2}],"confirm":true}'
 ```
 
-## Testes
+## Tests
 
 ```bash
 dotnet test
 ```
 
-- **Unitários (61):** regras de estoque (nunca negativo, saldo = soma), fluxo de status e totais do pedido, CPF/CNPJ, conversão de connection string URI, agenda do reset, matriz de permissões.
-- **Integração (61, PostgreSQL real):** cada execução cria um banco temporário, aplica migrations e o seed, e o remove no fim. Cobrem: consistência estoque × movimentações, **dois pedidos simultâneos pelo último item**, `xmin`, auditoria e soft delete, **Vendedor tentando ver custo** (serviço e HTTP), login real pelo formulário, usuário desativado, dashboard, PDF, exportações, API (401/400/404/422/201), gestão de usuários, limite de desconto, contas de demo protegidas, rate limiting (429), cabeçalhos de segurança, métricas de negócio e código de barras (busca, unicidade, API, preenchimento da demo). Use `ESTOKA_TEST_PG` para apontar outro servidor.
-- **Cobertura** (sem migrations): Domain 88% · Infrastructure 85% · Application 66% · Web 24% (as telas Blazor rodam via SignalR e são cobertas pelo E2E). O CI publica o relatório Cobertura como artefato.
-- **CI (GitHub Actions):** build com warnings como erro, testes com PostgreSQL em container, verificação de pacotes vulneráveis e E2E contra a imagem Docker.
-- **E2E (Playwright):** Vendedor faz login → cria pedido → confirma → confere a baixa de estoque; e um segundo fluxo que bipa um produto (leitor USB) e lê outro pela **câmera** — o Chrome recebe como câmera falsa um vídeo `.y4m` com o EAN-13 gerado pelo próprio teste (`tests/e2e/ean13-video.cjs`).
+- **Unit (61):** stock rules (never negative, balance = sum), order status flow and totals, CPF/CNPJ, URI connection string conversion, reset schedule, permissions matrix.
+- **Integration (61, real PostgreSQL):** each run creates a temporary database, applies migrations and the seed, and drops it at the end. They cover: stock × movements consistency, **two simultaneous orders for the last item**, `xmin`, audit and soft delete, **a Salesperson trying to see cost** (service and HTTP), real login through the form, deactivated user, dashboard, PDF, exports, API (401/400/404/422/201), user management, discount limit, protected demo accounts, rate limiting (429), security headers, business metrics and barcodes (lookup, uniqueness, API, demo fill-in). Use `ESTOKA_TEST_PG` to point to another server.
+- **Coverage** (migrations excluded): Domain 88% · Infrastructure 85% · Application 66% · Web 24% (the Blazor screens run over SignalR and are covered by the E2E). CI publishes the Cobertura report as an artifact.
+- **CI (GitHub Actions):** build with warnings as errors, tests with a containerized PostgreSQL, vulnerable-package check and E2E against the Docker image.
+- **E2E (Playwright):** the Salesperson logs in → creates an order → confirms → checks the stock deduction; plus a second flow that scans one product (USB scanner) and reads another through the **camera** — Chrome gets a `.y4m` video with the EAN-13 generated by the test itself as a fake camera (`tests/e2e/ean13-video.cjs`).
 
 ```bash
 cd tests/e2e && npm ci && npx playwright install chromium
@@ -234,25 +226,25 @@ cd tests/e2e && npm ci && npx playwright install chromium
 BASE_URL=http://localhost:8080 npm run e2e --prefix tests/e2e
 ```
 
-## Deploy no Render + Neon
+## Deploying to Render + Neon
 
-1. **Banco (Neon):** crie um projeto em [neon.tech](https://neon.tech) com **Postgres 18** na região **AWS US East 1 (N. Virginia)** — a mesma do serviço no Render (`virginia`), para cada consulta não atravessar o continente. Em *Connect*, **desligue *Connection pooling*** (as migrations do primeiro boot usam lock de sessão) e copie a *connection string* (`postgresql://...@...neon.tech/neondb?sslmode=require`). O formato URI é aceito diretamente.
-2. **Render:** faça fork/push deste repositório no GitHub. No [Render](https://render.com), escolha **New → Blueprint** e selecione o repositório — o `render.yaml` cria o serviço Docker com health check em `/health/live`.
-   - Alternativa manual: **New → Web Service → Docker**, região Virginia, health check path `/health/live`.
-3. **Variáveis:** em *Environment*, preencha `ConnectionStrings__Default` com a string do Neon. O blueprint usa a chave pública de demo `estoka-demo-key` (papel limitado, sem custos); num uso real troque por `generateValue: true` e `Api__ShowKeyInDocs=false`. Mantenha `Demo__Enabled=true` para a demonstração.
-4. **Deploy:** o primeiro boot aplica as migrations e gera os dados de demonstração (alguns segundos). Acesse a URL do Render e faça login com os usuários de demo.
-5. **Manter a demo acordada (opcional, grátis):** no plano gratuito o serviço dorme após ~15 min sem acesso e o primeiro acesso seguinte demora. Crie um job em [cron-job.org](https://cron-job.org) que chama `https://<seu-servico>.onrender.com/health/live` a cada 10 minutos. Esse endpoint não consulta o banco, então o Neon continua suspendendo quando ninguém usa (economiza as horas de computação do plano gratuito); um único serviço ligado o mês todo cabe nas horas grátis do Render.
-6. **Observações:** o Render termina o HTTPS no proxy — o app usa `UseForwardedHeaders` e não força redirecionamento interno. WebSockets (SignalR do Blazor) funcionam nativamente. As chaves do Data Protection ficam no banco, então o login sobrevive a reinícios e novos deploys. No plano gratuito o serviço "dorme" após inatividade; o primeiro acesso demora alguns segundos — e, se o horário do reset diário passou enquanto ele dormia, os dados de demonstração são recriados nesse momento.
+1. **Database (Neon):** create a project at [neon.tech](https://neon.tech) with **Postgres 18** in the **AWS US East 1 (N. Virginia)** region — the same as the Render service (`virginia`), so queries do not cross the continent. Under *Connect*, **turn *Connection pooling* off** (the first-boot migrations use a session lock) and copy the connection string (`postgresql://...@...neon.tech/neondb?sslmode=require`). The URI format is accepted directly.
+2. **Render:** fork/push this repository on GitHub. In [Render](https://render.com), choose **New → Blueprint** and select the repository — `render.yaml` creates the Docker service with a health check on `/health/live`.
+   - Manual alternative: **New → Web Service → Docker**, Virginia region, health check path `/health/live`.
+3. **Variables:** under *Environment*, set `ConnectionStrings__Default` to the Neon string. The blueprint uses the public demo key `estoka-demo-key` (limited role, no costs); for real use switch to `generateValue: true` and `Api__ShowKeyInDocs=false`. Keep `Demo__Enabled=true` for the demo.
+4. **Deploy:** the first boot applies the migrations and generates the demo data (a few seconds). Open the Render URL and log in with the demo users.
+5. **Keeping the demo awake (optional, free):** on the free tier the service sleeps after ~15 min without traffic and the next visit is slow. Create a job at [cron-job.org](https://cron-job.org) that calls `https://<your-service>.onrender.com/health/live` every 10 minutes. That endpoint does not query the database, so Neon keeps suspending when nobody is using it (saving the free tier's compute hours); a single service running all month fits in Render's free hours.
+6. **Notes:** Render terminates HTTPS at the proxy — the app uses `UseForwardedHeaders` and does not force an internal redirect. WebSockets (Blazor SignalR) work natively. The Data Protection keys live in the database, so logins survive restarts and new deploys. On the free tier the service "sleeps" when idle; the first visit takes a few seconds — and if the daily reset time passed while it slept, the demo data is recreated at that moment.
 
-## Limitações conhecidas
+## Known limitations
 
-- Sem NF-e/integração fiscal; o PDF do pedido é um documento sem valor fiscal.
-- Sem reserva de estoque para rascunhos (o estoque só é baixado na confirmação, como em muitos ERPs pequenos).
-- Agregações do dashboard/relatórios são feitas parcialmente em memória — adequado para o volume de uma pequena empresa; para volumes grandes, usar views/materialized views.
-- Usuários de demonstração e dados são públicos e reiniciados diariamente (contas de demo protegidas; usuários criados por visitantes removidos no reset).
-- O limite de desconto do Vendedor (10%) é fixo no código (`SalesPolicy`); uma v2 poderia torná-lo configurável por empresa.
-- Interface só em pt-BR.
+- No NF-e / tax integration; the order PDF is a document with no fiscal value.
+- No stock reservation for drafts (stock is only deducted on confirmation, as in many small ERPs).
+- Dashboard/report aggregations are partly done in memory — fine for a small company's volume; for large volumes, use views/materialized views.
+- Demo users and data are public and reset daily (demo accounts protected; visitor-created users removed on reset).
+- The Salesperson discount limit (10%) is fixed in code (`SalesPolicy`); a v2 could make it configurable per company.
+- UI in pt-BR only (code, comments and technical docs are in English).
 
 ---
 
-Projeto fictício desenvolvido para portfólio por [Vitor Valentim Silva](https://github.com/VitorValentimSilva).
+Fictional project made for a portfolio by [Vitor Valentim Silva](https://github.com/VitorValentimSilva).
