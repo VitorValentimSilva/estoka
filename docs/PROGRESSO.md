@@ -1,5 +1,7 @@
 # Progresso do Estoka
 
+[English](PROGRESS.md) | **Português**
+
 Legenda: ✅ feito · 🚧 em andamento · ⏳ pendente
 
 ## Fase 1 — Fundação ✅
