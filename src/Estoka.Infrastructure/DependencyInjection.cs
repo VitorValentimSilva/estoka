@@ -29,8 +29,8 @@ public static class DependencyInjection
         services.AddScoped<ICurrentUser>(sp => sp.GetRequiredService<CurrentUser>());
         services.AddScoped<AuditSaveChangesInterceptor>();
 
-        // Fábrica com tempo de vida Scoped: cada operação cria seu DbContext, mas o interceptor
-        // é resolvido no escopo atual (e enxerga o usuário logado). Também registra AppDbContext como Scoped.
+        // ? Scoped factory: each operation creates its own DbContext, but the interceptor
+        // ? is resolved in the current scope (and sees the logged-in user). It also registers AppDbContext as Scoped.
         services.AddDbContextFactory<AppDbContext>((sp, options) =>
         {
             ConfigureDbContext(options, connectionString);
@@ -54,7 +54,7 @@ public static class DependencyInjection
             .AddDefaultTokenProviders()
             .AddErrorDescriber<PortugueseIdentityErrorDescriber>();
 
-        // QuestPDF: licença Community (gratuita para empresas com receita anual < US$ 1 mi e projetos open source).
+        // ! QuestPDF: Community license (free for companies with annual revenue < US$ 1M and for open source projects).
         QuestPDF.Settings.License = QuestPDF.Infrastructure.LicenseType.Community;
         services.AddSingleton<IOrderDocumentRenderer, OrderPdfRenderer>();
         services.AddSingleton<Application.Reports.IReportExporter, ReportExporter>();
@@ -72,6 +72,6 @@ public static class DependencyInjection
         => options
             .UseNpgsql(connectionString, npgsql => npgsql.MigrationsHistoryTable("__ef_migrations_history"))
             .UseSnakeCaseNamingConvention()
-            // Intencional: pedidos/movimentações de clientes e produtos excluídos (soft delete) usam IgnoreQueryFilters.
+            // ? Intentional: orders/movements of deleted customers and products (soft delete) use IgnoreQueryFilters.
             .ConfigureWarnings(w => w.Ignore(CoreEventId.PossibleIncorrectRequiredNavigationWithQueryFilterInteractionWarning));
 }

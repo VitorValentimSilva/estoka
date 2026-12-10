@@ -4,10 +4,10 @@ public sealed class DemoOptions
 {
     public const string Section = "Demo";
 
-    /// <summary>Liga o modo demonstração: seed automático, usuários de demo e reset diário.</summary>
+    /// <summary>Turns on demo mode: automatic seed, demo users and daily reset.</summary>
     public bool Enabled { get; set; }
 
-    /// <summary>Hora (horário de Brasília) em que os dados de demonstração são recriados.</summary>
+    /// <summary>Hour (Brasília time) when the demo data is recreated.</summary>
     public int ResetHour { get; set; } = 4;
 
     public string Password { get; set; } = "Demo@1234";

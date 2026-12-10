@@ -1,6 +1,6 @@
 namespace Estoka.Infrastructure.Persistence;
 
-/// <summary>Chave/valor de uso interno do sistema (ex.: data do último reset da demonstração).</summary>
+/// <summary>Internal system key/value (e.g. the date of the last demo reset).</summary>
 public sealed class SystemSetting
 {
     public const string LastDemoResetKey = "demo.last_reset_utc";

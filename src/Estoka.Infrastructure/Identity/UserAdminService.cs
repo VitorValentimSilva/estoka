@@ -16,8 +16,8 @@ using Microsoft.Extensions.Options;
 namespace Estoka.Infrastructure.Identity;
 
 /// <summary>
-/// Gestão de usuários sobre o Identity. Cada operação usa um escopo próprio (UserManager + DbContext novos),
-/// adequado ao Blazor Server; alterações de papel/ativação trocam o security stamp para derrubar sessões abertas.
+/// User management on top of Identity. Each operation uses its own scope (fresh UserManager + DbContext),
+/// suited to Blazor Server; role/activation changes rotate the security stamp to end open sessions.
 /// </summary>
 internal sealed class UserAdminService(
     IServiceScopeFactory scopeFactory, ICurrentUser currentUser, IValidator<CreateUserInput> validator, TimeProvider clock,
@@ -92,7 +92,7 @@ internal sealed class UserAdminService(
         if (user.IsActive == active) return;
         user.IsActive = active;
         Check(await users.UpdateAsync(user));
-        await users.UpdateSecurityStampAsync(user); // encerra sessões abertas do usuário
+        await users.UpdateSecurityStampAsync(user); // * ends the user's open sessions
         await AuditAsync(scope, user.Id, AuditAction.Alterado, new() { ["IsActive"] = !active }, new() { ["IsActive"] = active }, ct);
     }
 

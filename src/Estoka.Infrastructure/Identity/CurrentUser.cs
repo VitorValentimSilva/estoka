@@ -4,8 +4,8 @@ using Estoka.Application.Security;
 namespace Estoka.Infrastructure.Identity;
 
 /// <summary>
-/// Usuário corrente do escopo. A camada Web alimenta o principal tanto em requisições HTTP
-/// (middleware) quanto em circuitos do Blazor Server (CircuitHandler).
+/// Current user of the scope. The Web layer sets the principal both in HTTP requests
+/// (middleware) and in Blazor Server circuits (CircuitHandler).
 /// </summary>
 public sealed class CurrentUser : ICurrentUser
 {
@@ -28,7 +28,7 @@ public sealed class CurrentUser : ICurrentUser
     public IReadOnlyCollection<string> Roles =>
         _principal.FindAll(ClaimTypes.Role).Select(c => c.Value).ToArray();
 
-    /// <summary>Principal técnico para tarefas em segundo plano (seed, reset da demo).</summary>
+    /// <summary>Technical principal for background tasks (seed, demo reset).</summary>
     public static ClaimsPrincipal System(string name = "Sistema") => new(new ClaimsIdentity(
     [
         new Claim(ClaimTypes.NameIdentifier, "system"),

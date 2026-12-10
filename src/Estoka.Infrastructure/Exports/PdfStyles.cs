@@ -22,7 +22,7 @@ internal static class PdfStyles
     public static IContainer BodyCell(IContainer c, bool zebra) => c.Background(zebra ? Zebra : Colors.White)
         .BorderBottom(0.5f).BorderColor(Line).PaddingVertical(4).PaddingHorizontal(4);
 
-    /// <summary>Cabeçalho padrão: nome da empresa + título do documento.</summary>
+    /// <summary>Default header: company name + document title.</summary>
     public static void ComposeHeader(IContainer container, string companyName, string companyCity, string title, string? subtitle)
     {
         container.Row(row =>

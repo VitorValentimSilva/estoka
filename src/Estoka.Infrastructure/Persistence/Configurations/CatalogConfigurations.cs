@@ -73,7 +73,7 @@ internal sealed class ProductConfiguration : IEntityTypeConfiguration<Product>
         b.Property(x => x.Unit).HasConversion<string>().HasMaxLength(20);
         b.Property(x => x.CurrentStock).IsQuantity();
         b.Property(x => x.MinimumStock).IsQuantity();
-        b.Property(x => x.Version).IsRowVersion(); // xmin do PostgreSQL
+        b.Property(x => x.Version).IsRowVersion(); // * PostgreSQL xmin
         b.Ignore(x => x.IsBelowMinimum);
         b.Ignore(x => x.MarginPercent);
 

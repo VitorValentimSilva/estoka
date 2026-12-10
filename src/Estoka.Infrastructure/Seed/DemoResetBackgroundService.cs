@@ -8,9 +8,9 @@ using Microsoft.Extensions.Options;
 namespace Estoka.Infrastructure.Seed;
 
 /// <summary>
-/// Recria os dados de demonstração todos os dias às <see cref="DemoOptions.ResetHour"/>h (Brasília).
-/// Hospedagens gratuitas (ex.: Render) "dormem" sem acesso, então o processo pode não estar de pé no horário:
-/// ao iniciar, se o último reset registrado for anterior ao horário mais recente, o reset é feito na hora.
+/// Recreates the demo data every day at <see cref="DemoOptions.ResetHour"/>h (Brasília).
+/// Free hosting (e.g. Render) "sleeps" when idle, so the process may not be up at that time:
+/// on startup, if the last recorded reset is older than the most recent scheduled time, the reset runs right away.
 /// </summary>
 public sealed class DemoResetBackgroundService(
     IServiceScopeFactory scopeFactory, IOptions<DemoOptions> options, TimeProvider clock, ILogger<DemoResetBackgroundService> logger)
@@ -66,7 +66,7 @@ public sealed class DemoResetBackgroundService(
         logger.LogInformation("Dados de demonstração recriados ({Removed} usuário(s) criados por visitantes removidos)", removed);
     }
 
-    /// <summary>Próxima ocorrência de <paramref name="hour"/>:00 no horário de Brasília, em UTC.</summary>
+    /// <summary>Next occurrence of <paramref name="hour"/>:00 Brasília time, in UTC.</summary>
     public static DateTimeOffset NextRun(DateTimeOffset nowUtc, int hour)
     {
         var today = BrazilTime.DateOf(nowUtc);
@@ -74,10 +74,10 @@ public sealed class DemoResetBackgroundService(
         return candidate > nowUtc ? candidate : BrazilTime.StartOfDayUtc(today.AddDays(1)).AddHours(hour);
     }
 
-    /// <summary>Ocorrência mais recente (já passada) de <paramref name="hour"/>:00 em Brasília.</summary>
+    /// <summary>Most recent (already past) occurrence of <paramref name="hour"/>:00 in Brasília.</summary>
     public static DateTimeOffset PreviousRun(DateTimeOffset nowUtc, int hour) => NextRun(nowUtc, hour).AddDays(-1);
 
-    /// <summary>O reset está pendente se nunca foi feito ou se o último aconteceu antes do horário mais recente.</summary>
+    /// <summary>The reset is pending if it never ran or if the last one happened before the most recent scheduled time.</summary>
     public static bool IsResetDue(DateTimeOffset? lastReset, DateTimeOffset nowUtc, int hour)
         => lastReset is null || lastReset < PreviousRun(nowUtc, hour);
 }

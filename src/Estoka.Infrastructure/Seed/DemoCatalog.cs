@@ -2,7 +2,7 @@ using Estoka.Domain.Catalog;
 
 namespace Estoka.Infrastructure.Seed;
 
-/// <summary>Catálogo fictício da "Distribuidora Bom Preço". Marcas inventadas; preços de custo coerentes com atacado.</summary>
+/// <summary>Fictional catalog of "Distribuidora Bom Preço". Made-up brands; cost prices consistent with wholesale.</summary>
 internal static class DemoCatalog
 {
     internal sealed record CategorySeed(string Prefix, string Name, string Description, int SupplierIndex, ProductSeed[] Products);
@@ -167,7 +167,7 @@ internal static class DemoCatalog
         ]),
     ];
 
-    /// <summary>Fornecedores fictícios — CNPJs gerados válidos no seed.</summary>
+    /// <summary>Fictional suppliers — valid CNPJs generated in the seed.</summary>
     public static readonly (string CompanyName, string TradeName, string Contact, string City, string State)[] Suppliers =
     [
         ("Paulista Bebidas Distribuição Ltda", "Paulista Bebidas", "Fernanda Rocha", "Campinas", "SP"),

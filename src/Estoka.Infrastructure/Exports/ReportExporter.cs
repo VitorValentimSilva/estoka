@@ -16,7 +16,7 @@ internal sealed class ReportExporter(TimeProvider clock) : IReportExporter
     private const string QtyFormat = "#,##0.###";
     private const string PercentFormat = "0.00\"%\"";
 
-    // ===================== Excel =====================
+    // * ===================== Excel =====================
 
     public byte[] ToExcel(SalesReport r)
     {
@@ -164,7 +164,7 @@ internal sealed class ReportExporter(TimeProvider clock) : IReportExporter
         return ms.ToArray();
     }
 
-    // ===================== PDF =====================
+    // * ===================== PDF =====================
 
     public byte[] ToPdf(SalesReport r, CompanyInfo company) => Pdf(company, "Vendas por período", r.Period.ToString(), PageSizes.A4, col =>
     {
