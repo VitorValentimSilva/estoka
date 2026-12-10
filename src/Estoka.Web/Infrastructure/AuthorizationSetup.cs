@@ -5,7 +5,7 @@ namespace Estoka.Web.Infrastructure;
 
 internal static class AuthorizationSetup
 {
-    /// <summary>Uma policy por permissão, derivada da matriz <see cref="RolePermissions"/> (mesma usada pelos serviços).</summary>
+    /// <summary>One policy per permission, derived from the <see cref="RolePermissions"/> matrix (the same one the services use).</summary>
     public static IServiceCollection AddPermissionPolicies(this IServiceCollection services)
     {
         var builder = services.AddAuthorizationBuilder();
@@ -19,7 +19,7 @@ internal static class AuthorizationSetup
     }
 }
 
-/// <summary>Nomes das policies como constantes, para uso em <c>[Authorize(Policy = ...)]</c>.</summary>
+/// <summary>Policy names as constants, for use in <c>[Authorize(Policy = ...)]</c>.</summary>
 public static class Policies
 {
     public const string ViewCatalog = "perm:ViewCatalog";

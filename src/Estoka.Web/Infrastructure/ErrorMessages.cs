@@ -6,7 +6,7 @@ namespace Estoka.Web.Infrastructure;
 
 public static class ErrorMessages
 {
-    /// <summary>Converte exceções conhecidas em mensagens amigáveis; erros inesperados viram mensagem genérica.</summary>
+    /// <summary>Turns known exceptions into friendly messages; unexpected errors become a generic message.</summary>
     public static string Friendly(Exception ex) => ex switch
     {
         ValidationException v => string.Join(" ", v.Errors.Select(e => e.ErrorMessage).Distinct()),

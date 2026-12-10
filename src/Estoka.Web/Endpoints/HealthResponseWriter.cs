@@ -5,7 +5,7 @@ namespace Estoka.Web.Endpoints;
 
 internal static class HealthResponseWriter
 {
-    /// <summary>Detalhes de erro só em desenvolvimento: o endpoint é anônimo.</summary>
+    /// <summary>Error details only in development: the endpoint is anonymous.</summary>
     public static Task WriteAsync(HttpContext context, HealthReport report, bool includeErrors)
     {
         context.Response.ContentType = "application/json; charset=utf-8";

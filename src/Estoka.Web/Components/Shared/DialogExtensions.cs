@@ -14,7 +14,7 @@ public static class DialogExtensions
         MaxWidth = MaxWidth.ExtraSmall, FullWidth = true, CloseButton = true,
     };
 
-    /// <summary>Abre o diálogo de confirmação. Retorna o motivo (ou string vazia) se confirmado; null se cancelado.</summary>
+    /// <summary>Opens the confirmation dialog. Returns the reason (or an empty string) if confirmed; null if cancelled.</summary>
     public static async Task<string?> ConfirmAsync(this IDialogService dialogs, string title, string message,
         string confirmText = "Excluir", Color color = Color.Error, bool askReason = false)
     {

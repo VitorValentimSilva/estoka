@@ -120,7 +120,7 @@ else
                 {
                     @if (!_editable)
                     {
-                        @* Celular: lista compacta no lugar da tabela *@
+                        @* * Mobile: compact list instead of the table *@
                         <div class="order-lines d-sm-none">
                             @foreach (var line in _lines)
                             {
@@ -373,7 +373,7 @@ else
         if (_productPicker is not null) await _productPicker.ClearAsync();
     }
 
-    /// <summary>Leitor USB/câmera: cada leitura adiciona 1 unidade (ou soma à linha existente).</summary>
+    /// <summary>USB scanner/camera: each scan adds 1 unit (or adds to the existing line).</summary>
     private async Task AddByBarcodeAsync(string code)
     {
         try

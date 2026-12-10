@@ -7,18 +7,18 @@ public sealed class RateLimitingOptions
 {
     public const string Section = "RateLimiting";
 
-    /// <summary>Tentativas de login (POST /login) por IP por minuto.</summary>
+    /// <summary>Login attempts (POST /login) per IP per minute.</summary>
     public int LoginPerMinute { get; set; } = 10;
 
-    /// <summary>Requisições à API (/api) por IP por minuto.</summary>
+    /// <summary>API requests (/api) per IP per minute.</summary>
     public int ApiPerMinute { get; set; } = 120;
 }
 
 internal static class SecuritySetup
 {
     /// <summary>
-    /// Limite de requisições por IP: protege o login contra força bruta distribuída por contas
-    /// (o lockout do Identity é por conta) e a API contra abuso. Demais rotas não são limitadas.
+    /// Per-IP request limit: protects the login against brute force spread across accounts
+    /// (Identity lockout is per account) and the API against abuse. Other routes are not limited.
     /// </summary>
     public static IServiceCollection AddEstokaRateLimiting(this IServiceCollection services, IConfiguration configuration)
     {
@@ -65,14 +65,14 @@ internal static class SecuritySetup
 
     private const string ContentSecurityPolicy =
         "default-src 'self'; " +
-        "script-src 'self' 'unsafe-inline'; " +           // importmap inline do Blazor
-        "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; " + // MudBlazor usa estilos inline
+        "script-src 'self' 'unsafe-inline'; " +           // ? Blazor's inline importmap
+        "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; " + // ? MudBlazor uses inline styles
         "font-src 'self' https://fonts.gstatic.com data:; " +
         "img-src 'self' data: https:; " +
-        "connect-src 'self'; " +                           // SignalR/WebSocket na mesma origem
+        "connect-src 'self'; " +                           // * SignalR/WebSocket on the same origin
         "base-uri 'self'; form-action 'self'; frame-ancestors 'self'; object-src 'none'";
 
-    /// <summary>Cabeçalhos de segurança em todas as respostas (a UI do Scalar/OpenAPI fica sem CSP própria).</summary>
+    /// <summary>Security headers on every response (the Scalar/OpenAPI UI has no CSP of its own).</summary>
     public static IApplicationBuilder UseEstokaSecurityHeaders(this IApplicationBuilder app) => app.Use((context, next) =>
     {
         context.Response.OnStarting(() =>
@@ -82,7 +82,7 @@ internal static class SecuritySetup
             headers["Referrer-Policy"] = "strict-origin-when-cross-origin";
             headers["Permissions-Policy"] = "camera=(self), microphone=(), geolocation=(), payment=()";
             headers["Cross-Origin-Opener-Policy"] = "same-origin";
-            // Substitui o "frame-ancestors 'self'" que o Blazor envia por uma política completa (que o inclui).
+            // ! Replaces the "frame-ancestors 'self'" Blazor sends with a full policy (which includes it).
             if (!context.Request.Path.StartsWithSegments("/scalar") && !context.Request.Path.StartsWithSegments("/openapi"))
                 headers.ContentSecurityPolicy = ContentSecurityPolicy;
             return Task.CompletedTask;

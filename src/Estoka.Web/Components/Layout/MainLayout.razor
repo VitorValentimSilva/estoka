@@ -100,7 +100,7 @@
     protected override void OnInitialized()
     {
         _isDarkMode = InitialDarkMode;
-        // Garante o usuário do escopo antes de qualquer página consultar os serviços.
+        // ! Ensures the scope's user before any page queries the services.
         if (AuthenticationState is { IsCompletedSuccessfully: true } state)
             CurrentUserState.SetPrincipal(state.Result.User);
     }

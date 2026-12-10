@@ -5,7 +5,7 @@ namespace Estoka.Web.Api;
 
 internal static class OpenApiSetup
 {
-    /// <summary>OpenAPI nativo do .NET (somente rotas /api), com o esquema de segurança da API key.</summary>
+    /// <summary>Native .NET OpenAPI (only /api routes), with the API key security scheme.</summary>
     public static IServiceCollection AddEstokaOpenApi(this IServiceCollection services)
         => services.AddOpenApi("v1", options =>
         {

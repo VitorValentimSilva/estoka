@@ -5,7 +5,7 @@ using Microsoft.Extensions.Options;
 
 namespace Estoka.Web.Endpoints;
 
-/// <summary>Downloads de documentos (PDF/Excel) para usuários logados via cookie.</summary>
+/// <summary>Document downloads (PDF/Excel) for users logged in with a cookie.</summary>
 internal static class DocumentEndpoints
 {
     public static void MapDocumentEndpoints(this IEndpointRouteBuilder app)
@@ -21,7 +21,7 @@ internal static class DocumentEndpoints
             })
             .RequireAuthorization(Policies.ViewOrders);
 
-        // /relatorios/exportar/vendas.xlsx?de=2026-10-01&ate=2026-10-31 (formatos: xlsx | pdf)
+        // * /relatorios/exportar/vendas.xlsx?de=2026-10-01&ate=2026-10-31 (formats: xlsx | pdf)
         app.MapGet("/relatorios/exportar/{kind}.{format}", async (string kind, string format, DateOnly? de, DateOnly? ate,
                 ReportService reports, IReportExporter exporter, IOptions<BrandingOptions> branding, CancellationToken ct) =>
             {

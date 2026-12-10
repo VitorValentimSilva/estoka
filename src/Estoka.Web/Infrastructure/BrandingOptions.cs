@@ -1,6 +1,6 @@
 namespace Estoka.Web.Infrastructure;
 
-/// <summary>Textos configuráveis do produto (appsettings: seção "Branding").</summary>
+/// <summary>Configurable product texts (appsettings: "Branding" section).</summary>
 public sealed class BrandingOptions
 {
     public const string Section = "Branding";

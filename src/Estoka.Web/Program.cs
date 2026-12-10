@@ -20,7 +20,7 @@ using Scalar.AspNetCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Render (e outros PaaS) informam a porta pela variável PORT; localmente usamos 8080 no container.
+// * Render (and other PaaS) provide the port in the PORT variable; locally we use 8080 in the container.
 if (Environment.GetEnvironmentVariable("PORT") is { Length: > 0 } port)
     builder.WebHost.UseUrls($"http://0.0.0.0:{port}");
 
@@ -33,14 +33,14 @@ builder.Services.AddApplication();
 builder.Services.AddInfrastructure(builder.Configuration, builder.Environment);
 builder.Services.Configure<BrandingOptions>(builder.Configuration.GetSection(BrandingOptions.Section));
 
-// Autenticação por cookie (ASP.NET Core Identity) — sem cadastro público.
+// * Cookie authentication (ASP.NET Core Identity) — no public sign-up.
 builder.Services.AddAuthentication(options =>
     {
         options.DefaultScheme = IdentityConstants.ApplicationScheme;
         options.DefaultSignInScheme = IdentityConstants.ExternalScheme;
     })
     .AddIdentityCookies();
-// API REST: autenticação por chave no cabeçalho X-Api-Key (esquema separado do cookie).
+// * REST API: key authentication in the X-Api-Key header (a scheme separate from the cookie).
 builder.Services.AddAuthentication()
     .AddScheme<ApiKeyAuthOptions, ApiKeyAuthenticationHandler>(ApiKeyAuthOptions.Scheme, o => o.Key = builder.Configuration["Api:Key"]);
 builder.Services.ConfigureApplicationCookie(options =>
@@ -61,7 +61,7 @@ builder.Services.AddScoped<AuthenticationStateProvider, RevalidatingAuthStatePro
 builder.Services.AddScoped<CircuitHandler, CurrentUserCircuitHandler>();
 builder.Services.AddHttpContextAccessor();
 
-// Chaves do Data Protection no banco: o cookie de login continua válido após reiniciar o container.
+// ? Data Protection keys in the database: the login cookie stays valid after the container restarts.
 builder.Services.AddDataProtection()
     .SetApplicationName("Estoka")
     .PersistKeysToDbContext<AppDbContext>();
@@ -71,7 +71,7 @@ builder.Services.AddHsts(o => o.MaxAge = TimeSpan.FromDays(180));
 builder.Services.AddHealthChecks().AddDbContextCheck<AppDbContext>("database");
 builder.Services.AddProblemDetails();
 builder.Services.AddExceptionHandler<ProblemDetailsExceptionHandler>();
-// HTML com acentos em UTF-8 (sem &#xE1;): páginas menores e mais legíveis.
+// * HTML with accents in UTF-8 (no &#xE1;): smaller, more readable pages.
 builder.Services.Configure<Microsoft.Extensions.WebEncoders.WebEncoderOptions>(o =>
     o.TextEncoderSettings = new System.Text.Encodings.Web.TextEncoderSettings(System.Text.Unicode.UnicodeRanges.All));
 
@@ -90,7 +90,7 @@ builder.Services.AddMudServices(config =>
 builder.Services.AddRazorComponents()
     .AddInteractiveServerComponents();
 
-// Atrás do proxy do Render (TLS termina no proxy): confiamos nos cabeçalhos X-Forwarded-*.
+// ! Behind Render's proxy (TLS ends at the proxy): we trust the X-Forwarded-* headers.
 builder.Services.Configure<ForwardedHeadersOptions>(options =>
 {
     options.ForwardedHeaders = ForwardedHeaders.XForwardedFor | ForwardedHeaders.XForwardedProto | ForwardedHeaders.XForwardedHost;
@@ -105,9 +105,9 @@ await DatabaseInitializer.InitializeAsync(app.Services);
 app.UseForwardedHeaders();
 app.UseEstokaSecurityHeaders();
 if (!app.Environment.IsDevelopment())
-    app.UseHsts(); // só envia o cabeçalho em HTTPS (o proxy do Render informa via X-Forwarded-Proto)
-// API e downloads respondem ProblemDetails (IExceptionHandler); páginas vão para /erro.
-// Sem UseHttpsRedirection/HSTS: o HTTPS termina no proxy (Render).
+    app.UseHsts(); // * only sends the header over HTTPS (Render's proxy reports it via X-Forwarded-Proto)
+// * The API and downloads answer with ProblemDetails (IExceptionHandler); pages go to /erro.
+// ? No UseHttpsRedirection/HSTS: HTTPS ends at the proxy (Render).
 app.UseExceptionHandler(new ExceptionHandlerOptions
 {
     ExceptionHandlingPath = "/erro",
@@ -119,9 +119,9 @@ app.UseRequestLocalization("pt-BR");
 app.UseStatusCodePagesWithReExecute("/nao-encontrado", createScopeForStatusCodePages: true);
 app.UseWebSockets();
 app.UseRateLimiter();
-// Liveness sem tocar no banco: usada pelo health check do Render e pelo ping que mantém a demo acordada,
-// para o Postgres serverless (Neon) poder suspender quando ninguém está usando. Fica antes da autenticação
-// para que um cookie de login não dispare a validação do security stamp (que consulta o banco).
+// ? Liveness without touching the database: used by Render's health check and by the ping that keeps the demo awake,
+// ? so the serverless Postgres (Neon) can suspend when nobody is using it. It sits before authentication
+// ? so a login cookie does not trigger the security stamp validation (which queries the database).
 app.UseHealthChecks("/health/live", new Microsoft.AspNetCore.Diagnostics.HealthChecks.HealthCheckOptions
 {
     Predicate = _ => false,
@@ -129,7 +129,7 @@ app.UseHealthChecks("/health/live", new Microsoft.AspNetCore.Diagnostics.HealthC
 app.UseAuthentication();
 app.UseAuthorization();
 
-// Alimenta o usuário corrente do escopo da requisição (endpoints HTTP e renderização inicial).
+// * Sets the current user of the request scope (HTTP endpoints and initial render).
 app.Use((context, next) =>
 {
     context.RequestServices.GetRequiredService<CurrentUser>().SetPrincipal(context.User);
@@ -149,7 +149,7 @@ app.MapOpenApi().AllowAnonymous();
 app.MapScalarApiReference("/scalar", o => o
         .WithTitle("Estoka API")
         .AddPreferredSecuritySchemes(ApiKeyAuthOptions.Scheme)
-        // Só pré-preenche a chave quando ela é pública de propósito (demo); em produção real, Api:ShowKeyInDocs=false.
+        // ! Only pre-fills the key when it is public on purpose (demo); in a real production setup, Api:ShowKeyInDocs=false.
         .AddApiKeyAuthentication(ApiKeyAuthOptions.Scheme, scheme => scheme.Value = app.Configuration.GetValue("Api:ShowKeyInDocs", false)
             ? app.Configuration["Api:Key"] ?? string.Empty
             : string.Empty))
