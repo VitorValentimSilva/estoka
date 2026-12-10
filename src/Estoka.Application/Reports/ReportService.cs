@@ -31,8 +31,8 @@ public sealed class ReportService(IAppDbContextFactory dbFactory, ICurrentUser u
             {
                 o.OrderDate, o.PaymentMethod, o.Total, o.Discount,
                 ItemDiscounts = o.Items.Sum(i => i.Discount),
-                // Bruto = soma do bruto de cada item já arredondado (Total + Desconto), a mesma regra do pedido;
-                // arredondar só a soma do dia gerava diferença de centavos contra o líquido.
+                // ? Gross = sum of each item's already rounded gross (Total + Discount), the same rule as the order;
+                // ? rounding only the day's sum produced cent differences against the net amount.
                 Gross = o.Items.Sum(i => i.Total + i.Discount),
                 Cost = o.Items.Sum(i => i.Quantity * i.UnitCost),
             })
@@ -56,7 +56,7 @@ public sealed class ReportService(IAppDbContextFactory dbFactory, ICurrentUser u
         return new SalesReport(period, days, byPayment, includesCost);
     }
 
-    /// <summary>Curva ABC por faturamento: A = até 80% acumulado, B = até 95%, C = restante.</summary>
+    /// <summary>ABC curve by revenue: A = up to 80% cumulative, B = up to 95%, C = the rest.</summary>
     public async Task<AbcReport> AbcAsync(ReportPeriod period, CancellationToken ct = default)
     {
         user.Demand(Permission.ViewReports);
@@ -80,7 +80,7 @@ public sealed class ReportService(IAppDbContextFactory dbFactory, ICurrentUser u
             var share = total == 0 ? 0 : g.Revenue / total * 100;
             var previous = cumulative;
             cumulative += share;
-            // A classe é definida pelo acumulado ANTES do item: o item que cruza 80% ainda é A.
+            // ! The class is decided by the cumulative share BEFORE the item: the item that crosses 80% is still A.
             var cls = previous < 80 ? 'A' : previous < 95 ? 'B' : 'C';
             rows.Add(new AbcRow(i + 1, g.Sku, g.ProductName, g.Category, g.Quantity, g.Revenue, Math.Round(share, 2), Math.Round(cumulative, 2), cls));
         }

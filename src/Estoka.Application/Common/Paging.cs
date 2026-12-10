@@ -1,6 +1,6 @@
 namespace Estoka.Application.Common;
 
-/// <summary>Página base zero, compatível com o MudDataGrid.</summary>
+/// <summary>Zero-based page, compatible with MudDataGrid.</summary>
 public record PageRequest
 {
     public int Page { get; init; }

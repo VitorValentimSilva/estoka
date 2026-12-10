@@ -3,7 +3,7 @@
     <ProjectReference Include="..\Estoka.Domain\Estoka.Domain.csproj" />
   </ItemGroup>
   <ItemGroup>
-    <!-- PostgreSQL-first: usamos ILIKE e índices trigram nas buscas (decisão documentada no README) -->
+    <!-- ? PostgreSQL-first: searches use ILIKE and trigram indexes (decision documented in the README) -->
     <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" />
     <PackageReference Include="FluentValidation" />
     <PackageReference Include="FluentValidation.DependencyInjectionExtensions" />

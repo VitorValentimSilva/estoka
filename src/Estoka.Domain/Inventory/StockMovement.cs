@@ -11,8 +11,8 @@ public enum StockMovementType
 }
 
 /// <summary>
-/// Lançamento imutável no "livro-razão" de estoque. <see cref="Quantity"/> é armazenada COM sinal
-/// (efeito no saldo), de forma que a soma das movimentações de um produto é igual ao seu saldo atual.
+/// Immutable entry in the stock "ledger". <see cref="Quantity"/> is stored WITH its sign
+/// (effect on the balance), so the sum of a product's movements equals its current balance.
 /// </summary>
 public sealed class StockMovement : Entity
 {

@@ -21,7 +21,7 @@ public sealed class StockService(
         var canViewCost = user.Can(Permission.ViewCost);
         await using var db = await dbFactory.CreateAsync(ct);
 
-        // IgnoreQueryFilters: o histórico continua visível mesmo para produtos excluídos.
+        // ? IgnoreQueryFilters: the history stays visible even for deleted products.
         var q = db.StockMovements.AsNoTracking().IgnoreQueryFilters();
         if (query.ProductId is { } productId) q = q.Where(m => m.ProductId == productId);
         if (query.Type is { } type) q = q.Where(m => m.Type == type);

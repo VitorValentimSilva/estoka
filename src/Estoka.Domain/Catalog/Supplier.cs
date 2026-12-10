@@ -14,11 +14,11 @@ public sealed class Supplier : SoftDeletableEntity
         Update(companyName, tradeName, cnpj, email, phone, contactName, city, state, notes);
     }
 
-    /// <summary>Razão social.</summary>
+    /// <summary>Legal name (razão social).</summary>
     public string CompanyName { get; private set; }
-    /// <summary>Nome fantasia.</summary>
+    /// <summary>Trade name (nome fantasia).</summary>
     public string? TradeName { get; private set; }
-    /// <summary>CNPJ somente com dígitos.</summary>
+    /// <summary>CNPJ, digits only.</summary>
     public string Cnpj { get; private set; }
     public string? Email { get; private set; }
     public string? Phone { get; private set; }

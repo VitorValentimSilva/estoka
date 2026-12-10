@@ -75,7 +75,7 @@ public sealed class ProductService(
             p.Unit, p.CurrentStock, p.MinimumStock, p.IsActive, p.ImageUrl, p.CreatedAt, p.UpdatedAt, p.UpdatedBy, p.Barcode);
     }
 
-    /// <summary>Custo e margem — exclusivo de quem tem <c>ViewCost</c>. Lança <see cref="ForbiddenException"/> para Vendedor.</summary>
+    /// <summary>Cost and margin — only for users with <c>ViewCost</c>. Throws <see cref="ForbiddenException"/> for Vendedor.</summary>
     public async Task<(decimal CostPrice, decimal MarginPercent)> GetCostAsync(Guid id, CancellationToken ct = default)
     {
         user.Demand(Permission.ViewCost);
@@ -87,13 +87,13 @@ public sealed class ProductService(
     public Task<IReadOnlyList<ProductPick>> SearchForSaleAsync(string? term, int take = 15, CancellationToken ct = default)
         => SearchAsync(term, take, includeInactive: false, ct);
 
-    /// <summary>Busca para movimentação de estoque: inclui inativos (ex.: repor um produto antes de reativá-lo).</summary>
+    /// <summary>Search for stock movements: includes inactive products (e.g. restocking a product before reactivating it).</summary>
     public Task<IReadOnlyList<ProductPick>> SearchForStockAsync(string? term, int take = 15, CancellationToken ct = default)
         => SearchAsync(term, take, includeInactive: true, ct);
 
     /// <summary>
-    /// Localiza um produto pelo código de barras lido (leitor USB, câmera ou digitado). Retorna null se não existir.
-    /// Código com dígito verificador inválido gera <see cref="DomainException"/> (leitura com erro).
+    /// Finds a product by the scanned barcode (USB scanner, camera or typed). Returns null if it does not exist.
+    /// A code with an invalid check digit throws <see cref="DomainException"/> (misread).
     /// </summary>
     public async Task<ProductPick?> FindByBarcodeAsync(string? code, bool includeInactive = false, CancellationToken ct = default)
     {
@@ -153,7 +153,7 @@ public sealed class ProductService(
         var product = await db.Products.FirstOrDefaultAsync(p => p.Id == id, ct) ?? throw NotFoundException.For("Produto");
         await EnsureReferencesAsync(db, input, id, ct);
 
-        // Quem não vê custo também não pode alterá-lo.
+        // ! Whoever cannot see the cost cannot change it either.
         var cost = user.Can(Permission.ViewCost) ? input.CostPrice : product.CostPrice;
         product.Update(input.Sku, input.Name, input.Description, input.CategoryId, input.SupplierId,
             cost, input.SalePrice, input.Unit, input.MinimumStock, input.IsActive, input.ImageUrl);
@@ -166,7 +166,7 @@ public sealed class ProductService(
         user.Demand(Permission.ManageCatalog);
         await using var db = await dbFactory.CreateAsync(ct);
         var product = await db.Products.FirstOrDefaultAsync(p => p.Id == id, ct) ?? throw NotFoundException.For("Produto");
-        db.Products.Remove(product); // soft delete via interceptor
+        db.Products.Remove(product); // * soft delete via the interceptor
         await db.SaveChangesAsync(ct);
     }
 

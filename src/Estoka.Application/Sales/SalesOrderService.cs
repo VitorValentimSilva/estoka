@@ -13,7 +13,7 @@ namespace Estoka.Application.Sales;
 public sealed class SalesOrderService(
     IAppDbContextFactory dbFactory, ICurrentUser user, TimeProvider clock, IValidator<SalesOrderInput> validator)
 {
-    /// <summary>Tentativas ao confirmar/cancelar quando outro pedido alterou o mesmo produto ao mesmo tempo.</summary>
+    /// <summary>Retries when confirming/cancelling if another order changed the same product at the same time.</summary>
     internal const int MaxConcurrencyAttempts = 3;
 
     public async Task<PagedResult<SalesOrderListItem>> GetPagedAsync(SalesOrderQuery query, CancellationToken ct = default)
@@ -21,7 +21,7 @@ public sealed class SalesOrderService(
         user.Demand(Permission.ViewOrders);
         await using var db = await dbFactory.CreateAsync(ct);
 
-        // IgnoreQueryFilters: pedidos de clientes excluídos (soft delete) continuam visíveis.
+        // ? IgnoreQueryFilters: orders of deleted customers (soft delete) stay visible.
         var q = db.SalesOrders.AsNoTracking().IgnoreQueryFilters();
         if (query.Status is { } status) q = q.Where(o => o.Status == status);
         if (query.CustomerId is { } customerId) q = q.Where(o => o.CustomerId == customerId);
@@ -86,7 +86,7 @@ public sealed class SalesOrderService(
             o.ConfirmedAt, o.InvoicedAt, o.DeliveredAt, o.CanceledAt, o.CancelReason);
     }
 
-    /// <summary>Cria um pedido em rascunho. Não mexe no estoque.</summary>
+    /// <summary>Creates a draft order. Does not touch the stock.</summary>
     public async Task<Guid> CreateDraftAsync(SalesOrderInput input, CancellationToken ct = default)
     {
         user.Demand(Permission.ManageOrders);
@@ -101,7 +101,7 @@ public sealed class SalesOrderService(
         return order.Id;
     }
 
-    /// <summary>Substitui cabeçalho e itens de um pedido em rascunho.</summary>
+    /// <summary>Replaces the header and items of a draft order.</summary>
     public async Task UpdateDraftAsync(Guid id, SalesOrderInput input, CancellationToken ct = default)
     {
         user.Demand(Permission.ManageOrders);
@@ -118,9 +118,9 @@ public sealed class SalesOrderService(
     }
 
     /// <summary>
-    /// Confirma o pedido: baixa o estoque de todos os itens (movimentações de SAÍDA) numa única transação.
-    /// Se outro usuário alterar um dos produtos ao mesmo tempo (xmin diferente), a operação é refeita
-    /// do zero com dados atualizados; se o estoque não for mais suficiente, a confirmação falha com mensagem amigável.
+    /// Confirms the order: deducts the stock of every item (SAIDA movements) in a single transaction.
+    /// If another user changes one of the products at the same time (different xmin), the operation is redone
+    /// from scratch with fresh data; if the stock is no longer enough, the confirmation fails with a friendly message.
     /// </summary>
     public async Task ConfirmAsync(Guid id, CancellationToken ct = default)
     {
@@ -153,7 +153,7 @@ public sealed class SalesOrderService(
     public Task DeliverAsync(Guid id, CancellationToken ct = default)
         => ExecuteWithConcurrencyRetryAsync(id, (_, order, _, now) => order.Deliver(now), ct);
 
-    /// <summary>Cancela o pedido; se o estoque já havia sido baixado, devolve via movimentações de DEVOLUÇÃO.</summary>
+    /// <summary>Cancels the order; if the stock was already deducted, it is returned through DEVOLUCAO (return) movements.</summary>
     public async Task CancelAsync(Guid id, string reason, CancellationToken ct = default)
     {
         using var activity = EstokaTelemetry.Source.StartActivity("Cancelar pedido");
@@ -216,7 +216,7 @@ public sealed class SalesOrderService(
         EnsureDiscountWithinLimit(order);
     }
 
-    /// <summary>Vendedor (e API) pode conceder até <see cref="SalesPolicy.MaxSellerDiscountPercent"/>% do valor bruto.</summary>
+    /// <summary>A Vendedor (and the API) can grant up to <see cref="SalesPolicy.MaxSellerDiscountPercent"/>% of the gross amount.</summary>
     private void EnsureDiscountWithinLimit(SalesOrder order)
     {
         if (user.Can(Permission.GrantUnlimitedDiscount)) return;

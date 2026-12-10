@@ -1,8 +1,8 @@
 namespace Estoka.Application.Sales;
 
-/// <summary>Regras comerciais configuradas no código (simples e testáveis).</summary>
+/// <summary>Business rules configured in code (simple and testable).</summary>
 public static class SalesPolicy
 {
-    /// <summary>Desconto máximo (itens + pedido) sobre o valor bruto para quem não tem <c>GrantUnlimitedDiscount</c>.</summary>
+    /// <summary>Maximum discount (items + order) over the gross amount for users without <c>GrantUnlimitedDiscount</c>.</summary>
     public const decimal MaxSellerDiscountPercent = 10m;
 }

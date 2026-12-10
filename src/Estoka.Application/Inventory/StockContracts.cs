@@ -36,7 +36,7 @@ public sealed class StockEntryInput
 public sealed class StockAdjustmentInput
 {
     public Guid ProductId { get; set; }
-    /// <summary>Quantidade efetivamente contada no inventário. O ajuste é a diferença para o saldo atual.</summary>
+    /// <summary>Quantity actually counted in the stocktake. The adjustment is the difference from the current balance.</summary>
     public decimal CountedQuantity { get; set; }
     public string Reason { get; set; } = string.Empty;
 }
