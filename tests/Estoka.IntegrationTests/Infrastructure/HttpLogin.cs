@@ -9,7 +9,7 @@ public static partial class HttpLogin
     public static HttpClient CreateBrowserClient(this EstokaFactory factory)
         => factory.CreateClient(new WebApplicationFactoryClientOptions { AllowAutoRedirect = false, HandleCookies = true });
 
-    /// <summary>Faz login pelo formulário real (SSR + antiforgery). Retorna a resposta do POST.</summary>
+    /// <summary>Logs in through the real form (SSR + antiforgery). Returns the POST response.</summary>
     public static async Task<HttpResponseMessage> LoginAsync(this HttpClient client, string email, string password = "Demo@1234")
     {
         var page = await client.GetStringAsync("/login");

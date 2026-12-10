@@ -26,7 +26,7 @@ public class OrderFlowTests(EstokaFactory factory)
         {
             CustomerId = customerId,
             Discount = 5,
-            Items = [new SalesOrderItemInput { ProductId = productId, Quantity = 4, UnitPrice = 1m /* ignorado p/ vendedor */ }],
+            Items = [new SalesOrderItemInput { ProductId = productId, Quantity = 4, UnitPrice = 1m /* * ignored for Vendedor */ }],
         }, ct);
 
         var draft = await orders.GetAsync(id, ct);

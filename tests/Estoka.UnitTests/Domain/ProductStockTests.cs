@@ -72,7 +72,7 @@ public class ProductStockTests
             }
             catch (InsufficientStockException)
             {
-                // operações rejeitadas não geram movimentação
+                // * rejected operations create no movement
             }
         }
 

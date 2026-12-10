@@ -6,16 +6,16 @@ namespace Estoka.UnitTests.Domain;
 public class GtinTests
 {
     [Theory]
-    [InlineData("7891000315507")]   // EAN-13
-    [InlineData("789-1000-315507")] // com separadores (leitores/etiquetas)
-    [InlineData("96385074")]        // EAN-8
-    [InlineData("036000291452")]    // UPC-A
-    [InlineData("10012345678902")]  // GTIN-14
+    [InlineData("7891000315507")]   // * EAN-13
+    [InlineData("789-1000-315507")] // * with separators (scanners/labels)
+    [InlineData("96385074")]        // * EAN-8
+    [InlineData("036000291452")]    // * UPC-A
+    [InlineData("10012345678902")]  // * GTIN-14
     public void Codigos_validos(string code) => Gtin.IsValid(code).ShouldBeTrue();
 
     [Theory]
-    [InlineData("7891000315508")] // dígito verificador errado
-    [InlineData("789100031550")]  // tamanho inválido (12 sem ser UPC válido)
+    [InlineData("7891000315508")] // * wrong check digit
+    [InlineData("789100031550")]  // * invalid length (12 digits without being a valid UPC)
     [InlineData("12345")]
     [InlineData("ABC1000315507")]
     [InlineData("")]

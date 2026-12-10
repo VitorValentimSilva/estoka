@@ -1,12 +1,12 @@
-// Fluxo ponta a ponta: Vendedor faz login → cria pedido → confirma → confere a baixa de estoque.
-// Uso: BASE_URL=http://localhost:8080 node tests/e2e/pedido-vendedor.cjs [pasta-de-prints]
-// Requer o pacote "playwright" (npm i -D playwright) e o app rodando com Demo:Enabled=true.
+// * End-to-end flow: Vendedor logs in → creates an order → confirms → checks the stock deduction.
+// * Usage: BASE_URL=http://localhost:8080 node tests/e2e/pedido-vendedor.cjs [screenshots-folder]
+// * Requires the "playwright" package (npm i -D playwright) and the app running with Demo:Enabled=true.
 const { chromium } = require('playwright');
 const assert = require('node:assert/strict');
 
 const base = process.env.BASE_URL ?? 'http://localhost:8080';
 const shots = process.argv[2];
-const SKU = 'MER-001'; // Arroz Tipo 1 5kg
+const SKU = 'MER-001'; // * Arroz Tipo 1 5kg
 const QTY = 3;
 
 (async () => {

@@ -11,7 +11,7 @@ public static class TestHelpers
 {
     private static int _counter;
 
-    /// <summary>Cria um produto novo (SKU único) com o estoque informado, via serviço, como Gerente.</summary>
+    /// <summary>Creates a new product (unique SKU) with the given stock, through the service, as Gerente.</summary>
     public static async Task<Guid> CreateProductAsync(this EstokaFactory factory, decimal stock, decimal price = 10m, decimal cost = 6m)
     {
         await using var scope = factory.ScopeAs(Roles.Gerente);

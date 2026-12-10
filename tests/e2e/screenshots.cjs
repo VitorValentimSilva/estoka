@@ -1,5 +1,5 @@
-// Gera os prints do README em docs/screenshots (1440px e 390px, tema claro e escuro).
-// Uso: BASE_URL=http://localhost:8080 ORDER_ID=<guid de um pedido> node tests/e2e/screenshots.cjs
+// * Generates the README screenshots in docs/screenshots (1440px and 390px, theme light and dark).
+// * Usage: BASE_URL=http://localhost:8080 ORDER_ID=<order guid> node tests/e2e/screenshots.cjs
 const { chromium } = require('playwright');
 const path = require('node:path');
 

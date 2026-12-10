@@ -1,6 +1,6 @@
-// E2E do leitor de código de barras: Vendedor monta um pedido bipando (leitor USB = digitação + Enter)
-// e lendo pela câmera (vídeo .y4m com EAN-13 como câmera falsa do Chrome); confirma e confere os itens.
-// Uso: BASE_URL=http://localhost:8080 node tests/e2e/codigo-de-barras.cjs
+// * Barcode scanner E2E: a Vendedor builds an order by beeping (USB scanner = typing + Enter)
+// * and reading with the camera (.y4m video with an EAN-13 as Chrome's fake camera); confirms and checks the items.
+// * Usage: BASE_URL=http://localhost:8080 node tests/e2e/codigo-de-barras.cjs
 const { chromium } = require('playwright');
 const assert = require('node:assert/strict');
 const os = require('node:os');
@@ -8,8 +8,8 @@ const path = require('node:path');
 const { demoBarcode, writeY4m } = require('./ean13-video.cjs');
 
 const base = process.env.BASE_URL ?? 'http://localhost:8080';
-const USB = { code: demoBarcode(2, 2), name: 'Feijão Carioca' };   // MER-002
-const CAMERA = { code: demoBarcode(2, 3), name: 'Feijão Preto' };  // MER-003
+const USB = { code: demoBarcode(2, 2), name: 'Feijão Carioca' };   // * MER-002
+const CAMERA = { code: demoBarcode(2, 3), name: 'Feijão Preto' };  // * MER-003
 const step = (m) => console.log(`• ${m}`);
 
 (async () => {
